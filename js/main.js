@@ -95,6 +95,33 @@ controls.maxAzimuthAngle = Math.PI * 0.46;
 controls.panSpeed = 0.5;
 controls.update();
 
+// Mobile-friendly 3D Rotation Lock/Unlock toggle so vertical touch scrolling never gets trapped!
+const btn3dLock = document.getElementById('btn-3d-lock');
+const stageLockIcon = document.getElementById('stage-lock-icon');
+const stageLockLabel = document.getElementById('stage-lock-label');
+let is3DRotationLocked = window.innerWidth <= 900;
+
+function apply3DLockState() {
+  controls.enabled = !is3DRotationLocked;
+  renderer.domElement.style.touchAction = is3DRotationLocked ? 'pan-y' : 'none';
+  if (btn3dLock) {
+    btn3dLock.classList.toggle('is-unlocked', !is3DRotationLocked);
+    btn3dLock.setAttribute('aria-pressed', !is3DRotationLocked ? 'true' : 'false');
+  }
+  if (stageLockIcon) stageLockIcon.textContent = is3DRotationLocked ? '🔓' : '🔒';
+  if (stageLockLabel) {
+    stageLockLabel.textContent = is3DRotationLocked ? '開啟 3D 旋轉' : '鎖定 3D（方便滑動）';
+  }
+}
+
+if (btn3dLock) {
+  btn3dLock.addEventListener('click', () => {
+    is3DRotationLocked = !is3DRotationLocked;
+    apply3DLockState();
+  });
+}
+apply3DLockState();
+
 // ------------------------------------------------------------------
 // 2. WARM LIGHTING RIG (Shared + Scene-Specific Lamps)
 // ------------------------------------------------------------------

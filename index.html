@@ -280,6 +280,9 @@
           <div class="pet-reaction-pill" data-pet-reaction>
             🍮 布丁狗：「路過不用買東西也可以摸摸我喔～！」
           </div>
+          <span class="pet-local-note" title="此互動紀錄保存於您的裝置瀏覽器">
+            💡 本機互動紀錄 · 真實聊天歡迎到 <a href="https://www.threads.com/@1130marc" target="_blank" rel="noopener noreferrer">Threads @1130marc ↗</a>
+          </span>
         </div>
 
         <div class="theater-nav-pills">
@@ -354,9 +357,21 @@
 
     <!-- Editorial Caption -->
     <div id="hero-caption" class="hero-caption">
-      <div class="hero-kicker" id="hero-kicker">©nagano 正版授權 · 500ml 迷你奶茶冰霸保溫杯</div>
+      <div class="hero-kicker" id="hero-kicker">馬克與布丁狗的北歐暖居空間 × 本期日本嚴選：吉伊卡哇＆三麗鷗</div>
       <h1 class="hero-heading" id="hero-heading">把療癒日常，擺上家裡的原木餐桌。</h1>
     </div>
+
+    <!-- Mobile-Friendly 3D Rotation Lock / Unlock Pill (prevents scroll trapping on touch screens) -->
+    <button
+      type="button"
+      id="btn-3d-lock"
+      class="stage-lock-pill"
+      aria-pressed="false"
+      title="切換 3D 旋轉互動或鎖定方便上下滑動頁面"
+    >
+      <span id="stage-lock-icon" aria-hidden="true">🔓</span>
+      <span id="stage-lock-label">開啟 3D 旋轉</span>
+    </button>
 
     <!-- Bottom-Left Kettle-Style Vertical Lighting/Warmth Meter -->
     <aside class="warmth-meter" aria-label="光影氛圍調整">
@@ -389,9 +404,27 @@
   </section>
 
   <!-- ========================================================================
-       SECTION 1B: DAILY HYGGE FORTUNE DRAW & NORDIC OBJECT QUIZ (輕互動測驗＆抽籤)
+       SECTION 1B: UNIFIED EXPLORE HUB (靈感籤測驗 / 暖居圖鑑 / 每週畫廊 切換盒)
+       Groups 3 exploratory sections under clean tabs to keep vertical scrolling crisp!
        ======================================================================== -->
-  <section id="daily-oracle" class="oracle-section" aria-label="今日暖居靈感籤與北歐生活小物性格測驗">
+  <section id="explore-hub" class="explore-hub-section" aria-label="探索馬克與布丁狗的暖居互動與故事">
+    <div class="explore-hub-top">
+      <div class="explore-hub-kicker">EXPLORE MARC &amp; POMPOMPURIN · 暖居探索切換盒</div>
+      <div class="explore-hub-tabs" role="tablist" aria-label="切換探索分頁">
+        <button type="button" class="explore-tab-btn is-active" data-explore-tab="oracle" role="tab" aria-selected="true">
+          🎴 靈感籤＆北歐測驗
+        </button>
+        <button type="button" class="explore-tab-btn" data-explore-tab="guide" role="tab" aria-selected="false">
+          🪑 馬克的暖居圖鑑
+        </button>
+        <button type="button" class="explore-tab-btn" data-explore-tab="weekly" role="tab" aria-selected="false">
+          🖼️ 每週療癒畫廊
+        </button>
+      </div>
+    </div>
+
+    <!-- TAB PANEL 1: DAILY HYGGE FORTUNE DRAW & NORDIC OBJECT QUIZ -->
+    <div id="daily-oracle" class="oracle-section explore-pane is-active" data-explore-pane="oracle" aria-label="今日暖居靈感籤與北歐生活小物性格測驗">
     <div class="oracle-inner">
       <div class="oracle-header">
         <div class="catalog-kicker">DAILY HYGGE PLAY · 輕互動小占卜</div>
@@ -532,22 +565,84 @@
         </div>
       </div>
     </div>
-  </section>
+    </div>
 
-  <!-- ========================================================================
-       SECTION 1C: MARC'S NORDIC LIVING GUIDE (馬克的暖居圖鑑 · 可愛 IP × 北歐美學)
-       ======================================================================== -->
-  <section id="nordic-guide" class="guide-section" aria-label="馬克的暖居圖鑑：北歐經典設計與永續生活故事">
-    <div class="guide-inner">
-      <div class="guide-header">
-        <div class="catalog-kicker">MARC’S NORDIC LIVING GUIDE · 可愛 IP × 北歐生活美學</div>
-        <h2 class="catalog-title">馬克的暖居圖鑑：把經典設計說成可愛的日常故事</h2>
-        <p class="catalog-lead">
-          不用背艱深名詞，跟著馬克與布丁狗一起用最白話的方式，認識能陪伴生活很久的北歐經典單椅、暖光吊燈與永續好物。
-        </p>
+    <!-- TAB PANEL 2: MARC'S NORDIC LIVING GUIDE (馬克的暖居圖鑑 · 可愛 IP × 北歐美學) -->
+    <div id="nordic-guide" class="guide-section explore-pane" data-explore-pane="guide" aria-label="馬克的暖居圖鑑：北歐經典設計與永續生活故事">
+      <div class="guide-inner">
+        <div class="guide-header">
+          <div class="catalog-kicker">MARC’S NORDIC LIVING GUIDE · 可愛 IP × 北歐生活美學</div>
+          <h2 class="catalog-title">馬克的暖居圖鑑：把經典設計說成可愛的日常故事</h2>
+          <p class="catalog-lead">
+            不用背艱深名詞，跟著馬克與布丁狗一起用最白話的方式，認識能陪伴生活很久的北歐經典單椅、暖光吊燈與永續好物。
+          </p>
+        </div>
+
+        <div class="nordic-guide-grid" id="nordic-guide-grid"></div>
       </div>
+    </div>
 
-      <div class="nordic-guide-grid" id="nordic-guide-grid"></div>
+    <!-- TAB PANEL 3: PERSONAL HOMEPAGE & WEEKLY UPDATES GALLERY (布丁狗與馬克每週畫廊) -->
+    <div id="weekly-updates" class="weekly-section explore-pane" data-explore-pane="weekly" aria-label="布丁狗與馬克每週更新畫廊">
+      <div class="weekly-inner">
+        <!-- Personal Homepage Host Card -->
+        <div class="host-card">
+          <div class="host-avatar-wrap">
+            <img
+              src="assets/weekly/mark-purin-avatar.jpg"
+              alt="布丁狗與馬克個人首頁頭像"
+              class="host-avatar"
+            />
+          </div>
+          <div class="host-info">
+            <div class="host-badge" id="weekly-host-badge">PERSONAL HOMEPAGE · 站長介紹</div>
+            <h2 class="host-name" id="weekly-host-name">布丁狗與馬克（Marc &amp; Pompompurin）</h2>
+            <p class="host-desc" id="weekly-host-desc"></p>
+            <div class="host-actions">
+              <button type="button" class="host-wall-btn" id="btn-frame-avatar">
+                <span id="weekly-avatar-btn">將馬克與布丁狗掛上 3D 牆面</span> ↑
+              </button>
+              <a
+                href="https://www.threads.com/@1130marc"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="host-threads-btn"
+              >
+                跟我們一起在 Threads 聊天 ↗
+              </a>
+              <a
+                href="https://myship.7-11.com.tw/general/detail/GM2612020565978"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="host-threads-btn is-gold-outline"
+              >
+                去布丁狗的藏寶櫃逛逛 ↗
+              </a>
+            </div>
+            <div class="host-pet-row">
+              <button type="button" class="pet-btn is-compact" data-pet-action="pat">
+                <span class="pet-btn-emoji" aria-hidden="true">🖐️</span>
+                <span class="pet-btn-label">摸摸布丁狗頭</span>
+                <span class="pet-btn-count" data-pet-count="pat">1,284</span>
+              </button>
+              <button type="button" class="pet-btn is-compact is-pudding" data-pet-action="pudding">
+                <span class="pet-btn-emoji" aria-hidden="true">🍮</span>
+                <span class="pet-btn-label">送一顆布丁</span>
+                <span class="pet-btn-count" data-pet-count="pudding">869</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Weekly Updates Gallery Header -->
+        <div class="weekly-header">
+          <div class="catalog-kicker" id="weekly-kicker">WEEKLY UPDATES · 每週更新</div>
+          <h2 class="catalog-title" id="weekly-title">布丁狗與馬克的每週療癒畫廊</h2>
+        </div>
+
+        <!-- 8-Card Weekly Gallery Grid -->
+        <div class="weekly-grid" id="weekly-grid"></div>
+      </div>
     </div>
   </section>
 
@@ -557,8 +652,8 @@
   <section id="store-catalog" class="store-catalog" aria-label="精選商品一覽">
     <div class="catalog-inner">
       <div class="catalog-header">
-        <div class="catalog-kicker" id="catalog-kicker">POMPOMPURIN’S TREASURE CABINET · 布丁狗的藏寶櫃</div>
-        <h2 class="catalog-title" id="catalog-title">把可愛融入生活，餐桌與辦公桌都療癒。</h2>
+        <div class="catalog-kicker" id="catalog-kicker">MARC &amp; POMPOMPURIN × FEATURED JAPANESE FINDS</div>
+        <h2 class="catalog-title" id="catalog-title">馬克與布丁狗的藏寶櫃：精選吉伊卡哇與三麗鷗日常好物</h2>
         <p class="catalog-lead" id="catalog-lead"></p>
         <div class="catalog-story-actions">
           <a
@@ -584,79 +679,43 @@
   </section>
 
   <!-- ========================================================================
-       SECTION 2B: PERSONAL HOMEPAGE & WEEKLY UPDATES GALLERY (布丁狗與馬克)
-       ======================================================================== -->
-  <section id="weekly-updates" class="weekly-section" aria-label="布丁狗與馬克每週更新畫廊">
-    <div class="weekly-inner">
-      <!-- Personal Homepage Host Card -->
-      <div class="host-card">
-        <div class="host-avatar-wrap">
-          <img
-            src="assets/weekly/mark-purin-avatar.jpg"
-            alt="布丁狗與馬克個人首頁頭像"
-            class="host-avatar"
-          />
-        </div>
-        <div class="host-info">
-          <div class="host-badge" id="weekly-host-badge">PERSONAL HOMEPAGE · 站長介紹</div>
-          <h2 class="host-name" id="weekly-host-name">布丁狗與馬克（Marc &amp; Pompompurin）</h2>
-          <p class="host-desc" id="weekly-host-desc"></p>
-          <div class="host-actions">
-            <button type="button" class="host-wall-btn" id="btn-frame-avatar">
-              <span id="weekly-avatar-btn">將馬克與布丁狗掛上 3D 牆面</span> ↑
-            </button>
-            <a
-              href="https://www.threads.com/@1130marc"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="host-threads-btn"
-            >
-              跟我們一起在 Threads 聊天 ↗
-            </a>
-            <a
-              href="https://myship.7-11.com.tw/general/detail/GM2612020565978"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="host-threads-btn is-gold-outline"
-            >
-              去布丁狗的藏寶櫃逛逛 ↗
-            </a>
-          </div>
-          <div class="host-pet-row">
-            <button type="button" class="pet-btn is-compact" data-pet-action="pat">
-              <span class="pet-btn-emoji" aria-hidden="true">🖐️</span>
-              <span class="pet-btn-label">摸摸布丁狗頭</span>
-              <span class="pet-btn-count" data-pet-count="pat">1,284</span>
-            </button>
-            <button type="button" class="pet-btn is-compact is-pudding" data-pet-action="pudding">
-              <span class="pet-btn-emoji" aria-hidden="true">🍮</span>
-              <span class="pet-btn-label">送一顆布丁</span>
-              <span class="pet-btn-count" data-pet-count="pudding">869</span>
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Weekly Updates Gallery Header -->
-      <div class="weekly-header">
-        <div class="catalog-kicker" id="weekly-kicker">WEEKLY UPDATES · 每週更新</div>
-        <h2 class="catalog-title" id="weekly-title">布丁狗與馬克的每週療癒畫廊</h2>
-      </div>
-
-      <!-- 8-Card Weekly Gallery Grid -->
-      <div class="weekly-grid" id="weekly-grid"></div>
-    </div>
-  </section>
-
-  <!-- ========================================================================
        SECTION 2C: FAN COMMUNITY BOARD & PHOTO GUESTBOOK (同好交流板)
        ======================================================================== -->
   <section id="community-board" class="board-section" aria-label="布丁狗與馬克同好留言與照片交流板">
     <div class="board-inner">
       <div class="board-header">
-        <div class="catalog-kicker" id="board-kicker">COMMUNITY BOARD · 同好交流板</div>
+        <div class="catalog-kicker" id="board-kicker">COMMUNITY WALL · 社群實拍精選牆</div>
         <h2 class="catalog-title" id="board-title">分享你的收藏照片與療癒日常</h2>
         <p class="catalog-lead" id="board-lead"></p>
+
+        <!-- Transparent Social-First Callout Banner -->
+        <div class="board-social-callout">
+          <div class="social-callout-copy">
+            <strong>📣 想讓你的收藏實拍登上這面牆嗎？</strong>
+            <p>
+              在 Threads 發文並標記 <code>@1130marc</code>，或於 LINE 社群分享你的擺桌實拍，馬克會定期精選放上網站畫廊與留言牆！
+              <span class="callout-local-hint">（註：下方留言表單目前為靜態網站本機體驗，留言僅保存於您目前的瀏覽器；跨裝置真實互動歡迎直接前往 Threads 或 LINE 同樂！）</span>
+            </p>
+          </div>
+          <div class="social-callout-actions">
+            <a
+              href="https://www.threads.net/intent/post?text=%F0%9F%8D%AE%20%E4%BE%86%E5%88%86%E4%BA%AB%E6%88%91%E7%9A%84%E5%B8%83%E4%B8%81%E7%8B%97%EF%BC%8F%E5%90%89%E4%BC%8A%E5%8D%A1%E5%93%87%E6%94%B6%E8%97%8F%EF%BC%81%20%401130marc%20https%3A%2F%2Fmarc60809-creator.github.io%2F"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="story-cta-pill is-gold"
+            >
+              在 Threads 標記 @1130marc 投稿 ↗
+            </a>
+            <a
+              href="https://line.me/ti/g2/wpY5b3jv6jwWVgcFJnGzIfjkyni3bZEwsmLZhA?utm_source=invitation&utm_medium=link_copy&utm_campaign=default"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="story-cta-pill"
+            >
+              加入 LINE 秘密茶會分享實拍 ↗
+            </a>
+          </div>
+        </div>
       </div>
 
       <div class="board-layout">
@@ -903,7 +962,7 @@
       <!-- Bottom Copyright & White Circular Back-to-Top Button -->
       <div class="footer-bottom">
         <div class="footer-copyright" id="footer-copyright">
-          © 2026 三麗鷗、吉伊卡哇園地 · CHIIKAWA TABLE
+          © 2026 布丁狗與馬克 · MARC &amp; POMPOMPURIN
         </div>
         <button
           type="button"

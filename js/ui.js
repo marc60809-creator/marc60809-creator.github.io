@@ -172,8 +172,17 @@ export function createUIController({
     }
   }
 
+  function scrollToExploreTab(tabId) {
+    if (typeof window.__activateExploreTab === 'function') {
+      window.__activateExploreTab(tabId, true);
+    } else {
+      const fallback = document.getElementById('explore-hub') || weeklySection;
+      if (fallback) fallback.scrollIntoView({ behavior: 'smooth' });
+    }
+  }
+
   function scrollToWeekly() {
-    if (weeklySection) weeklySection.scrollIntoView({ behavior: 'smooth' });
+    scrollToExploreTab('weekly');
   }
 
   function scrollToBoard() {
@@ -592,13 +601,13 @@ export function createUIController({
   if (menuLinkOracle) {
     menuLinkOracle.addEventListener('click', () => {
       closeMenu();
-      if (oracleSection) oracleSection.scrollIntoView({ behavior: 'smooth' });
+      scrollToExploreTab('oracle');
     });
   }
   if (menuLinkGuide) {
     menuLinkGuide.addEventListener('click', () => {
       closeMenu();
-      if (guideSection) guideSection.scrollIntoView({ behavior: 'smooth' });
+      scrollToExploreTab('guide');
     });
   }
   if (menuLinkWeekly) {
@@ -652,10 +661,10 @@ export function createUIController({
   btnActionPill.addEventListener('click', () => {
     if (activeProductId) {
       onResetView();
-    } else if (oracleSection) {
-      oracleSection.scrollIntoView({ behavior: 'smooth' });
-    } else if (catalogSection) {
-      catalogSection.scrollIntoView({ behavior: 'smooth' });
+    } else {
+      const hub = document.getElementById('explore-hub');
+      if (hub) hub.scrollIntoView({ behavior: 'smooth' });
+      else if (catalogSection) catalogSection.scrollIntoView({ behavior: 'smooth' });
     }
   });
 
@@ -679,15 +688,11 @@ export function createUIController({
   });
 
   document.querySelectorAll('[data-footer-action="oracle"]').forEach((el) => {
-    el.addEventListener('click', () => {
-      if (oracleSection) oracleSection.scrollIntoView({ behavior: 'smooth' });
-    });
+    el.addEventListener('click', () => scrollToExploreTab('oracle'));
   });
 
   document.querySelectorAll('[data-footer-action="guide"]').forEach((el) => {
-    el.addEventListener('click', () => {
-      if (guideSection) guideSection.scrollIntoView({ behavior: 'smooth' });
-    });
+    el.addEventListener('click', () => scrollToExploreTab('guide'));
   });
 
   document.querySelectorAll('[data-footer-action="weekly"]').forEach((el) => {

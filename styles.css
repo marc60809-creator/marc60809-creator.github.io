@@ -4409,3 +4409,240 @@ body {
     display: none;
   }
 }
+
+
+/* ==========================================================================
+   UNIFIED EXPLORE HUB (TABS), SOCIAL CALLOUT, PET MICRO-NOTE & 3D LOCK PILL
+   ========================================================================== */
+.pet-local-note {
+  font-size: 11.5px;
+  color: var(--muted);
+  line-height: 1.45;
+  padding-left: 2px;
+}
+
+.pet-local-note a {
+  color: var(--gold-dark);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Mobile-Friendly 3D Rotation Lock / Unlock Pill */
+.stage-lock-pill {
+  position: absolute;
+  right: 22px;
+  bottom: 92px;
+  z-index: 26;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1.5px solid var(--gold);
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--gold-dark);
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(47, 42, 36, 0.14);
+  transition: all 0.2s ease;
+}
+
+.stage-lock-pill.is-unlocked {
+  background: var(--gold);
+  color: #FFFFFF;
+}
+
+@media (min-width: 901px) {
+  .stage-lock-pill {
+    opacity: 0.85;
+  }
+  .stage-lock-pill:hover {
+    opacity: 1;
+    transform: translateY(-1px);
+  }
+}
+
+@media (max-width: 768px) {
+  /* Comfortable mobile 3D stage height so next section peeks cleanly & swiping feels effortless */
+  .stage-hero {
+    height: 78vh;
+    min-height: 540px;
+    max-height: 700px;
+    border-bottom: 1.5px solid rgba(170, 146, 73, 0.28);
+  }
+
+  .stage-lock-pill {
+    right: 14px;
+    bottom: 78px;
+    padding: 7px 13px;
+    font-size: 11.5px;
+  }
+}
+
+/* Unified Switchable Explore Hub */
+.explore-hub-section {
+  background: #FAF6F0;
+  border-top: 1px solid rgba(170, 146, 73, 0.22);
+  border-bottom: 1px solid rgba(170, 146, 73, 0.22);
+}
+
+.explore-hub-top {
+  background: #FFFFFF;
+  border-bottom: 1px solid rgba(170, 146, 73, 0.2);
+  padding: 28px 20px 22px;
+  text-align: center;
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  box-shadow: 0 6px 20px rgba(47, 42, 36, 0.04);
+}
+
+.explore-hub-kicker {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--gold);
+  margin-bottom: 12px;
+}
+
+.explore-hub-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  background: #FAF5EB;
+  border: 1.5px solid rgba(170, 146, 73, 0.36);
+  border-radius: 999px;
+  padding: 5px;
+}
+
+.explore-tab-btn {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  padding: 10px 20px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.explore-tab-btn:hover {
+  color: var(--ink);
+}
+
+.explore-tab-btn.is-active {
+  background: var(--gold);
+  color: #FFFFFF;
+  box-shadow: 0 8px 18px rgba(170, 146, 73, 0.26);
+}
+
+.explore-pane {
+  display: none;
+}
+
+.explore-pane.is-active {
+  display: block;
+  animation: storyPop 0.26s ease;
+}
+
+.explore-pane.oracle-section,
+.explore-pane.guide-section,
+.explore-pane.weekly-section {
+  border-top: none;
+  border-bottom: none;
+  padding-top: 52px;
+  padding-bottom: 68px;
+}
+
+/* Transparent Social-First Callout Banner on Community Wall */
+.board-social-callout {
+  margin-top: 22px;
+  background: linear-gradient(135deg, #FFFDF8 0%, #FAF2E1 100%);
+  border: 1.6px solid rgba(170, 146, 73, 0.45);
+  border-radius: 22px;
+  padding: 20px 24px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  text-align: left;
+}
+
+.social-callout-copy {
+  flex: 1 1 360px;
+}
+
+.social-callout-copy strong {
+  display: block;
+  font-size: 15.5px;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+
+.social-callout-copy p {
+  font-size: 13.2px;
+  line-height: 1.65;
+  color: var(--muted);
+  margin: 0;
+}
+
+.social-callout-copy code {
+  background: rgba(170, 146, 73, 0.16);
+  color: var(--gold-dark);
+  padding: 1px 6px;
+  border-radius: 6px;
+  font-weight: 700;
+  font-family: inherit;
+}
+
+.callout-local-hint {
+  display: block;
+  margin-top: 5px;
+  font-size: 12px;
+  color: #8A7F71;
+}
+
+.social-callout-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+@media (max-width: 600px) {
+  .explore-hub-top {
+    padding: 16px 12px 14px;
+  }
+
+  .explore-hub-tabs {
+    width: 100%;
+    border-radius: 18px;
+    padding: 4px;
+    gap: 4px;
+  }
+
+  .explore-tab-btn {
+    flex: 1 1 auto;
+    padding: 9px 10px;
+    font-size: 12px;
+  }
+
+  .explore-pane.oracle-section,
+  .explore-pane.guide-section,
+  .explore-pane.weekly-section {
+    padding-top: 34px;
+    padding-bottom: 48px;
+  }
+
+  .board-social-callout {
+    padding: 16px;
+  }
+}

@@ -531,7 +531,14 @@ export function createBoardController({ onPreviewPhoto }) {
     activeFilter = 'all';
     renderFilterBar();
     renderFeed();
-    showStatus(dict.boardPostedToast, false);
+    showStatus(
+      apiAvailable
+        ? dict.boardPostedToast
+        : currentLang === 'en'
+          ? 'Saved locally in your browser preview! Tag @1130marc on Threads to be featured for everyone ✦'
+          : '已保存於此裝置的本機預覽！想讓跨裝置同好都看到，歡迎同步發到 Threads 標記 @1130marc ✦',
+      false
+    );
 
     btnSubmit.disabled = false;
     btnSubmit.textContent = t().boardSubmit;

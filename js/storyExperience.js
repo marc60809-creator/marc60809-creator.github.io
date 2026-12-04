@@ -616,6 +616,34 @@ function buildThreadsIntentUrl(text) {
 // ============================================================================
 export function initStoryExperience({ onJumpToScene }) {
   // --------------------------------------------------------------------------
+  // 0. UNIFIED EXPLORE HUB TAB CONTROLLER (靈感籤測驗 / 暖居圖鑑 / 每週畫廊)
+  // --------------------------------------------------------------------------
+  const exploreHubEl = document.getElementById('explore-hub');
+  const exploreTabs = Array.from(document.querySelectorAll('[data-explore-tab]'));
+  const explorePanes = Array.from(document.querySelectorAll('[data-explore-pane]'));
+
+  function activateExploreTab(tabId, shouldScroll = false) {
+    exploreTabs.forEach((btn) => {
+      const active = btn.dataset.exploreTab === tabId;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+    explorePanes.forEach((pane) => {
+      pane.classList.toggle('is-active', pane.dataset.explorePane === tabId);
+    });
+    if (shouldScroll && exploreHubEl) {
+      exploreHubEl.scrollIntoView({ behavior: 'smooth' });
+    }
+  }
+
+  exploreTabs.forEach((btn) => {
+    btn.addEventListener('click', () => activateExploreTab(btn.dataset.exploreTab, false));
+  });
+
+  // Expose cleanly for Menu Drawer & Footer SITE MAP links
+  window.__activateExploreTab = activateExploreTab;
+
+  // --------------------------------------------------------------------------
   // A. LANDING LIVING-ROOM CORNER THEATER (可點擊暖居小劇場)
   // --------------------------------------------------------------------------
   const hotspotEls = Array.from(document.querySelectorAll('[data-theater-spot]'));
@@ -674,8 +702,16 @@ export function initStoryExperience({ onJumpToScene }) {
         } else if (act.type === 'scene') {
           if (onJumpToScene) onJumpToScene(act.scene, act.mood);
         } else if (act.type === 'scroll') {
-          const targetEl = document.querySelector(act.target);
-          if (targetEl) targetEl.scrollIntoView({ behavior: 'smooth' });
+          if (act.target === '#nordic-guide') {
+            activateExploreTab('guide', true);
+          } else if (act.target === '#daily-oracle') {
+            activateExploreTab('oracle', true);
+          } else if (act.target === '#weekly-updates') {
+            activateExploreTab('weekly', true);
+          } else {
+            const targetEl = document.querySelector(act.target);
+            if (targetEl) targetEl.scrollIntoView({ behavior: 'smooth' });
+          }
           if (act.guideId) expandGuideCard(act.guideId);
         }
       };
@@ -726,8 +762,7 @@ export function initStoryExperience({ onJumpToScene }) {
   const btnJumpOracle = document.getElementById('btn-theater-oracle');
   if (btnJumpOracle) {
     btnJumpOracle.addEventListener('click', () => {
-      const el = document.getElementById('daily-oracle');
-      if (el) el.scrollIntoView({ behavior: 'smooth' });
+      activateExploreTab('oracle', true);
     });
   }
 
