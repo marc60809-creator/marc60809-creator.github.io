@@ -58,8 +58,8 @@ function getResponsiveFov() {
   const w = container.clientWidth || window.innerWidth;
   const h = container.clientHeight || window.innerHeight;
   const aspect = w / h;
-  if (aspect < 0.72) return 54;
-  if (aspect < 1.0) return 46;
+  if (aspect < 0.72) return 60;
+  if (aspect < 1.0) return 48;
   return 38;
 }
 
@@ -88,7 +88,7 @@ controls.enableZoom = false; // Allow native vertical scrolling across Landing -
 controls.maxPolarAngle = Math.PI / 2 - 0.04;
 controls.minPolarAngle = 0.25;
 controls.minDistance = 0.85;
-controls.maxDistance = 6.8;
+controls.maxDistance = 8.2;
 controls.minAzimuthAngle = -Math.PI * 0.46;
 controls.maxAzimuthAngle = Math.PI * 0.46;
 controls.panSpeed = 0.5;

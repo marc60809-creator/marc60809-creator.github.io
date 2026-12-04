@@ -652,26 +652,26 @@ export const SCENE_CAMERAS = {
   dining: {
     pos: [0.0, 1.38, 2.75],
     target: [0.0, 0.24, -0.05],
-    mobilePos: [0.0, 1.48, 3.45],
-    mobileTarget: [0.0, 0.22, -0.05],
+    mobilePos: [0.0, 1.56, 3.85],
+    mobileTarget: [-0.04, 0.2, -0.08],
   },
   office: {
     pos: [0.22, 1.34, 2.68],
     target: [0.06, 0.24, -0.04],
-    mobilePos: [0.16, 1.44, 3.42],
-    mobileTarget: [0.02, 0.22, -0.04],
+    mobilePos: [0.14, 1.52, 3.85],
+    mobileTarget: [0.0, 0.2, -0.06],
   },
   gallery: {
     pos: [0.0, 1.05, 3.65],
     target: [0.15, 0.56, -0.8],
-    mobilePos: [0.12, 1.02, 4.95],
-    mobileTarget: [0.15, 0.44, -1.05],
+    mobilePos: [0.16, 1.06, 6.35],
+    mobileTarget: [0.14, 0.42, -1.05],
   },
   wishTree: {
     pos: [0.55, 0.96, 1.35],
     target: [1.72, 0.42, -0.95],
-    mobilePos: [0.55, 0.98, 2.55],
-    mobileTarget: [1.85, 0.12, -1.05],
+    mobilePos: [0.45, 0.96, 2.65],
+    mobileTarget: [1.85, 0.05, -1.05],
   },
 };
 
