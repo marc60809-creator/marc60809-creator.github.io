@@ -46,11 +46,260 @@
   </button>
 
   <!-- ========================================================================
-       SECTION 0: KETTLE-STYLE MINIMALIST POMPOMPURIN LANDING COVER (100vh)
-       Clean open center canvas — navigation lives cleanly in the top pill bar!
+       SECTION 0: INTERACTIVE COZY LIVING-ROOM CORNER THEATER (首頁暖居小劇場)
        ======================================================================== -->
-  <section id="landing-cover" class="landing-cover" aria-label="布丁狗與馬克極簡互動首頁">
+  <section id="landing-cover" class="landing-cover" aria-label="馬克與布丁狗的暖居客廳小劇場">
     <canvas id="landing-canvas" aria-hidden="true"></canvas>
+
+    <div class="theater-shell">
+      <header class="theater-header">
+        <div class="theater-kicker">MARC &amp; POMPOMPURIN · COZY LIVING CORNER</div>
+        <h1 class="theater-title">馬克與布丁狗的暖居小劇場</h1>
+        <p class="theater-lead">點一點或滑過客廳角落的小物，10 秒偷聽兩人的北歐療癒日常對話 ✨</p>
+      </header>
+
+      <div class="theater-stage">
+        <!-- Left: Interactive Nordic Living-Room Corner SVG Illustration -->
+        <div class="theater-canvas-card">
+          <svg
+            viewBox="0 0 640 430"
+            class="theater-room-svg"
+            role="img"
+            aria-label="馬克與布丁狗的北歐暖居客廳角落互動插畫"
+          >
+            <defs>
+              <linearGradient id="wallGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#FCF9F3" />
+                <stop offset="100%" stop-color="#F3EAE0" />
+              </linearGradient>
+              <linearGradient id="sunBeam" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#FFEBB5" stop-opacity="0.42" />
+                <stop offset="100%" stop-color="#FFEBB5" stop-opacity="0" />
+              </linearGradient>
+              <linearGradient id="lampGlow" x1="0.5" y1="0" x2="0.5" y2="1">
+                <stop offset="0%" stop-color="#F7D57E" stop-opacity="0.46" />
+                <stop offset="100%" stop-color="#F7D57E" stop-opacity="0" />
+              </linearGradient>
+              <clipPath id="portraitClip">
+                <rect x="275" y="96" width="90" height="90" rx="6" />
+              </clipPath>
+            </defs>
+
+            <!-- Wall & Oak Floor -->
+            <rect x="0" y="0" width="640" height="316" fill="url(#wallGrad)" />
+            <rect x="0" y="316" width="640" height="114" fill="#DFC39B" />
+            <line x1="0" y1="316" x2="640" y2="316" stroke="#C5A372" stroke-width="4" />
+            <line x1="0" y1="354" x2="640" y2="354" stroke="#CCA97A" stroke-width="1" opacity="0.55" />
+            <line x1="0" y1="392" x2="640" y2="392" stroke="#CCA97A" stroke-width="1" opacity="0.55" />
+
+            <!-- Morning Sunlit Window (Left) -->
+            <g>
+              <rect x="34" y="64" width="118" height="162" rx="10" fill="#FFFDF8" stroke="#C4A06B" stroke-width="4" />
+              <rect x="44" y="74" width="98" height="142" rx="5" fill="#F8EED8" />
+              <circle cx="78" cy="108" r="18" fill="#FDE49E" opacity="0.85" />
+              <path d="M 44 176 Q 82 152 142 174 L 142 216 L 44 216 Z" fill="#DDE6D0" />
+              <line x1="93" y1="74" x2="93" y2="216" stroke="#C4A06B" stroke-width="3" />
+              <line x1="44" y1="145" x2="142" y2="145" stroke="#C4A06B" stroke-width="3" />
+              <!-- Soft Morning Sunbeam -->
+              <polygon points="152,74 340,316 140,316 44,216" fill="url(#sunBeam)" />
+            </g>
+
+            <!-- Framed Portrait of Marc & Pompompurin on Wall -->
+            <g>
+              <rect x="264" y="85" width="112" height="112" rx="10" fill="#B68452" stroke="#855C32" stroke-width="2.5" />
+              <rect x="271" y="92" width="98" height="98" rx="6" fill="#FAF6EE" />
+              <image
+                href="assets/weekly/mark-purin-avatar.jpg"
+                x="275"
+                y="96"
+                width="90"
+                height="90"
+                preserveAspectRatio="xMidYMid slice"
+                clip-path="url(#portraitClip)"
+              />
+            </g>
+
+            <!-- Soft Cream Woven Rug -->
+            <ellipse cx="320" cy="364" rx="236" ry="42" fill="#F8F2E7" stroke="#DAC8AA" stroke-width="2.5" />
+            <ellipse cx="320" cy="364" rx="216" ry="34" fill="none" stroke="#E4D6BE" stroke-width="1.5" stroke-dasharray="6 5" />
+
+            <!-- HOTSPOT 4: PH 5 Layered Pendant Lamp -->
+            <g class="theater-hotspot" data-theater-spot="lamp" tabindex="0" role="button" aria-label="層疊暖光吊燈">
+              <polygon points="274,78 366,78 440,260 200,260" fill="url(#lampGlow)" />
+              <line x1="320" y1="0" x2="320" y2="30" stroke="#8C7634" stroke-width="3" />
+              <path d="M 288 45 Q 320 22 352 45 Z" fill="#FFFFFF" stroke="#8C7634" stroke-width="2.4" />
+              <path d="M 262 63 Q 320 34 378 63 Q 320 71 262 63 Z" fill="#FFFDF8" stroke="#8C7634" stroke-width="2.6" />
+              <path d="M 282 71 Q 320 58 358 71 Q 320 79 282 71 Z" fill="#E8C677" stroke="#8C7634" stroke-width="2" />
+              <g class="hotspot-pin" transform="translate(384, 52)">
+                <circle r="15" class="pin-pulse" />
+                <circle r="11" class="pin-core" />
+                <text y="4" text-anchor="middle" class="pin-num">4</text>
+              </g>
+            </g>
+
+            <!-- HOTSPOT 5: Treasure Cabinet Wall Shelf (藏寶櫃選物架) -->
+            <g class="theater-hotspot" data-theater-spot="cabinet" tabindex="0" role="button" aria-label="布丁狗的藏寶櫃選物架">
+              <rect x="448" y="88" width="156" height="148" rx="12" fill="#FBF7EF" stroke="#B68452" stroke-width="4" />
+              <line x1="450" y1="162" x2="602" y2="162" stroke="#B68452" stroke-width="3.5" />
+              <!-- Upper shelf: 3 Pastel Tumbler Boxes -->
+              <rect x="466" y="114" width="32" height="44" rx="4" fill="#F7D5E0" stroke="#A67A89" stroke-width="1.8" />
+              <rect x="506" y="114" width="32" height="44" rx="4" fill="#FAF0B8" stroke="#B5A152" stroke-width="1.8" />
+              <rect x="546" y="114" width="32" height="44" rx="4" fill="#CFE6F7" stroke="#769AB6" stroke-width="1.8" />
+              <!-- Lower shelf: Cute Sanrio Plushie Silhouettes -->
+              <circle cx="484" cy="204" r="16" fill="#FBE48F" stroke="#7A5A32" stroke-width="2" />
+              <ellipse cx="484" cy="188" rx="9" ry="4" fill="#6E492D" />
+              <circle cx="526" cy="206" r="15" fill="#FFFFFF" stroke="#829DB5" stroke-width="2" />
+              <ellipse cx="508" cy="204" rx="9" ry="5" fill="#FFFFFF" stroke="#829DB5" stroke-width="1.8" />
+              <ellipse cx="544" cy="204" rx="9" ry="5" fill="#FFFFFF" stroke="#829DB5" stroke-width="1.8" />
+              <circle cx="569" cy="206" r="15" fill="#FFFFFF" stroke="#5A534C" stroke-width="2" />
+              <ellipse cx="556" cy="197" rx="4.5" ry="9" transform="rotate(24 556 197)" fill="#4D4640" />
+              <ellipse cx="582" cy="197" rx="4.5" ry="9" transform="rotate(-24 582 197)" fill="#4D4640" />
+              <g class="hotspot-pin" transform="translate(598, 92)">
+                <circle r="15" class="pin-pulse" />
+                <circle r="11" class="pin-core" />
+                <text y="4" text-anchor="middle" class="pin-num">5</text>
+              </g>
+            </g>
+
+            <!-- HOTSPOT 3: CH24 Wishbone Chair (北歐經典 Y 字單椅) -->
+            <g class="theater-hotspot" data-theater-spot="chair" tabindex="0" role="button" aria-label="北歐經典 Y 字單椅">
+              <g stroke="#855C32" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" fill="none">
+                <path d="M 96 350 L 106 274 L 208 274 L 218 350" />
+                <path d="M 118 340 L 122 276 M 196 340 L 192 276" stroke-width="3" opacity="0.72" />
+                <path d="M 102 272 C 98 214 120 186 157 186 C 194 186 216 214 212 272" stroke-width="5.2" />
+                <path d="M 157 272 L 157 224 M 157 224 L 136 194 M 157 224 L 178 194" stroke-width="4" />
+                <path d="M 102 274 L 212 274 L 204 287 L 110 287 Z" fill="#E8D2A7" stroke="#855C32" stroke-width="3" />
+                <line x1="108" y1="318" x2="206" y2="318" stroke-width="2.6" opacity="0.75" />
+              </g>
+              <g class="hotspot-pin" transform="translate(110, 198)">
+                <circle r="15" class="pin-pulse" />
+                <circle r="11" class="pin-core" />
+                <text y="4" text-anchor="middle" class="pin-num">3</text>
+              </g>
+            </g>
+
+            <!-- HOTSPOT 2: Oak Side Table + Chemex Pour-Over Coffee (手沖咖啡) -->
+            <g class="theater-hotspot" data-theater-spot="coffee" tabindex="0" role="button" aria-label="手沖咖啡與原木茶几">
+              <!-- Round Oak Coffee Table -->
+              <line x1="416" y1="306" x2="404" y2="364" stroke="#855C32" stroke-width="5" stroke-linecap="round" />
+              <line x1="538" y1="306" x2="550" y2="364" stroke="#855C32" stroke-width="5" stroke-linecap="round" />
+              <line x1="477" y1="306" x2="477" y2="360" stroke="#855C32" stroke-width="4.5" stroke-linecap="round" opacity="0.78" />
+              <ellipse cx="477" cy="304" rx="78" ry="15" fill="#D5AE7B" stroke="#855C32" stroke-width="3" />
+              <!-- Chemex Hourglass Carafe -->
+              <path d="M 442 238 Q 436 228 444 220 M 454 236 Q 460 226 452 218" fill="none" stroke="#C4A05A" stroke-width="2.2" stroke-linecap="round" opacity="0.8" />
+              <path d="M 432 244 L 466 244 L 456 268 L 470 300 Q 449 306 428 300 L 442 268 Z" fill="#FFFFFF" fill-opacity="0.9" stroke="#7A5C3E" stroke-width="2.4" stroke-linejoin="round" />
+              <path d="M 434 282 Q 449 287 464 282 L 468 298 Q 449 304 430 298 Z" fill="#8B5A2B" opacity="0.82" />
+              <path d="M 439 262 L 459 262 L 457 274 L 441 274 Z" fill="#C9965B" stroke="#7A5229" stroke-width="2" />
+              <circle cx="449" cy="268" r="2.8" fill="#6E4420" />
+              <!-- Caramel Pudding on Plate -->
+              <ellipse cx="508" cy="302" rx="22" ry="6" fill="#FFFFFF" stroke="#B7A386" stroke-width="1.8" />
+              <path d="M 495 300 L 500 282 L 516 282 L 521 300 Z" fill="#F8DC78" stroke="#7A5A32" stroke-width="2" />
+              <path d="M 499 286 Q 508 291 517 286 L 516 282 L 500 282 Z" fill="#8B4E24" />
+              <g class="hotspot-pin" transform="translate(494, 248)">
+                <circle r="15" class="pin-pulse" />
+                <circle r="11" class="pin-core" />
+                <text y="4" text-anchor="middle" class="pin-num">2</text>
+              </g>
+            </g>
+
+            <!-- HOTSPOT 1: Pompompurin Wearing Cozy Red Scarf on Rug (布丁狗與紅圍巾) -->
+            <g class="theater-hotspot is-active" data-theater-spot="scarf" tabindex="0" role="button" aria-label="布丁狗的紅圍巾">
+              <!-- Fluffy Body -->
+              <ellipse cx="308" cy="336" rx="44" ry="34" fill="#FBE69A" stroke="#7A5A32" stroke-width="2.8" />
+              <ellipse cx="282" cy="362" rx="14" ry="9" fill="#FBE69A" stroke="#7A5A32" stroke-width="2.4" />
+              <ellipse cx="334" cy="362" rx="14" ry="9" fill="#FBE69A" stroke="#7A5A32" stroke-width="2.4" />
+              <!-- Floppy Ears -->
+              <ellipse cx="268" cy="276" rx="14" ry="24" transform="rotate(24 268 276)" fill="#F5D77A" stroke="#7A5A32" stroke-width="2.6" />
+              <ellipse cx="348" cy="276" rx="14" ry="24" transform="rotate(-24 348 276)" fill="#F5D77A" stroke="#7A5A32" stroke-width="2.6" />
+              <!-- Head -->
+              <ellipse cx="308" cy="274" rx="38" ry="31" fill="#FBE69A" stroke="#7A5A32" stroke-width="2.8" />
+              <!-- Signature Brown Beret -->
+              <ellipse cx="308" cy="244" rx="22" ry="9.5" fill="#6E492D" stroke="#4D311C" stroke-width="2.2" />
+              <line x1="308" y1="235" x2="308" y2="228" stroke="#4D311C" stroke-width="3.2" stroke-linecap="round" />
+              <!-- Face -->
+              <circle cx="294" cy="271" r="3.4" fill="#4D311C" />
+              <circle cx="322" cy="271" r="3.4" fill="#4D311C" />
+              <path d="M 303 278 Q 308 283 313 278" fill="none" stroke="#4D311C" stroke-width="2.4" stroke-linecap="round" />
+              <ellipse cx="284" cy="278" rx="5.5" ry="3.5" fill="#F29E9E" opacity="0.58" />
+              <ellipse cx="332" cy="278" rx="5.5" ry="3.5" fill="#F29E9E" opacity="0.58" />
+              <!-- Cozy Knitted Red Scarf -->
+              <path d="M 272 298 Q 308 312 344 298 Q 348 313 336 318 Q 308 327 280 318 Q 268 313 272 298 Z" fill="#C94A4A" stroke="#8C2D2D" stroke-width="2.2" />
+              <path d="M 318 313 L 336 314 L 343 346 L 323 349 Z" fill="#C94A4A" stroke="#8C2D2D" stroke-width="2.2" stroke-linejoin="round" />
+              <line x1="326" y1="348" x2="325" y2="356" stroke="#8C2D2D" stroke-width="2" />
+              <line x1="333" y1="347" x2="333" y2="356" stroke="#8C2D2D" stroke-width="2" />
+              <line x1="340" y1="346" x2="341" y2="355" stroke="#8C2D2D" stroke-width="2" />
+              <g class="hotspot-pin" transform="translate(362, 314)">
+                <circle r="15" class="pin-pulse" />
+                <circle r="11" class="pin-core" />
+                <text y="4" text-anchor="middle" class="pin-num">1</text>
+              </g>
+            </g>
+          </svg>
+
+          <!-- Mobile-Friendly Quick Hotspot Chip Switcher -->
+          <div class="theater-chip-bar" id="theater-chip-bar" role="tablist" aria-label="選擇客廳互動小物"></div>
+        </div>
+
+        <!-- Right: Live Two-Character Dialogue & Daily Story Card -->
+        <aside class="theater-story-panel" id="theater-story-panel" aria-live="polite">
+          <div class="theater-story-top">
+            <img
+              id="theater-story-thumb"
+              src="assets/weekly/week-05-snow-village.jpg"
+              alt="暖居日常插畫"
+              class="theater-story-thumb"
+            />
+            <div class="theater-story-meta">
+              <span class="theater-story-code" id="theater-story-code">COZY DETAIL · 01</span>
+              <h2 class="theater-story-title" id="theater-story-title">布丁狗的冬天紅圍巾</h2>
+              <p class="theater-story-sub" id="theater-story-sub">出門挑選物前一定要圍好的幸運色</p>
+            </div>
+          </div>
+
+          <div class="theater-dialogues" id="theater-dialogues"></div>
+
+          <button type="button" class="theater-story-cta" id="theater-story-cta">
+            去 3D 畫廊看更多季節插畫 ↓
+          </button>
+        </aside>
+      </div>
+
+      <!-- Bottom Strip: Pet Pompompurin Counter + Story-Driven Entry Buttons -->
+      <div class="theater-bottom-bar">
+        <div class="pet-counter-bar" aria-label="給布丁狗摸摸頭與送布丁互動">
+          <button type="button" class="pet-btn" data-pet-action="pat">
+            <span class="pet-btn-emoji" aria-hidden="true">🖐️</span>
+            <span class="pet-btn-label">給布丁狗摸摸頭</span>
+            <span class="pet-btn-count" data-pet-count="pat">1,284</span>
+          </button>
+          <button type="button" class="pet-btn is-pudding" data-pet-action="pudding">
+            <span class="pet-btn-emoji" aria-hidden="true">🍮</span>
+            <span class="pet-btn-label">送一顆焦糖布丁</span>
+            <span class="pet-btn-count" data-pet-count="pudding">869</span>
+          </button>
+          <div class="pet-reaction-pill" data-pet-reaction>
+            🍮 布丁狗：「路過不用買東西也可以摸摸我喔～！」
+          </div>
+        </div>
+
+        <div class="theater-nav-pills">
+          <button type="button" class="story-cta-pill is-gold" id="btn-theater-3d">
+            走進 3D 暖居空間 ↓
+          </button>
+          <button type="button" class="story-cta-pill" id="btn-theater-oracle">
+            抽今日靈感籤 ✨
+          </button>
+          <a
+            href="https://myship.7-11.com.tw/general/detail/GM2612020565978"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="story-cta-pill"
+          >
+            去布丁狗的藏寶櫃逛逛 ↗
+          </a>
+        </div>
+      </div>
+    </div>
 
     <!-- Bottom-Left Kettle Signature Minimalist Thermometer Graphic -->
     <div class="landing-meter-deco" aria-hidden="true">
@@ -140,14 +389,195 @@
   </section>
 
   <!-- ========================================================================
-       SECTION 2: EDITORIAL PRODUCT COLLECTION SHOWCASE
+       SECTION 1B: DAILY HYGGE FORTUNE DRAW & NORDIC OBJECT QUIZ (輕互動測驗＆抽籤)
+       ======================================================================== -->
+  <section id="daily-oracle" class="oracle-section" aria-label="今日暖居靈感籤與北歐生活小物性格測驗">
+    <div class="oracle-inner">
+      <div class="oracle-header">
+        <div class="catalog-kicker">DAILY HYGGE PLAY · 輕互動小占卜</div>
+        <h2 class="catalog-title">抽一支今日暖居靈感籤，或測測你的北歐生活小物靈魂</h2>
+        <p class="catalog-lead">
+          附精美插畫分享圖卡與一鍵轉發 Threads 按鈕，把今天的療癒靈感分享給朋友吧 ✨
+        </p>
+
+        <div class="oracle-tab-bar" role="tablist" aria-label="切換抽籤與測驗模式">
+          <button type="button" class="oracle-tab-btn is-active" data-oracle-tab="fortune" role="tab">
+            🎴 今日暖居靈感籤
+          </button>
+          <button type="button" class="oracle-tab-btn" data-oracle-tab="quiz" role="tab">
+            🪑 測測你是哪款北歐生活小物
+          </button>
+        </div>
+      </div>
+
+      <!-- TAB 1: DAILY FORTUNE DRAW -->
+      <div class="oracle-panel is-active" id="oracle-panel-fortune">
+        <!-- Idle Draw Prompt -->
+        <div class="fortune-idle" id="fortune-idle">
+          <div class="fortune-shaker" id="fortune-shaker" aria-hidden="true">
+            <div class="shaker-stick s1"></div>
+            <div class="shaker-stick s2"></div>
+            <div class="shaker-stick s3"></div>
+            <div class="shaker-cup">
+              <span>暖居籤筒</span>
+            </div>
+          </div>
+          <h3 class="fortune-idle-title">今天布丁狗會陪你度過怎樣的療癒時光？</h3>
+          <p class="fortune-idle-sub">
+            深呼吸一下，點擊下方按鈕搖出專屬今日的暖居籤詩、插畫圖卡與幸運北歐小物！
+          </p>
+          <button type="button" class="btn-primary fortune-draw-btn" id="btn-draw-fortune">
+            搖出今日暖居靈感籤 ✨
+          </button>
+        </div>
+
+        <!-- Revealed Fortune Result Card -->
+        <div class="fortune-result" id="fortune-result">
+          <div class="oracle-art-frame">
+            <img id="fortune-art" src="assets/weekly/week-01-yokohama-night.jpg" alt="今日暖居靈感籤插畫" />
+            <span class="oracle-rank-badge" id="fortune-rank">焦糖大吉</span>
+          </div>
+          <div class="oracle-result-body">
+            <div class="oracle-res-kicker">TODAY’S HYGGE FORTUNE · 今日籤詩</div>
+            <h3 class="oracle-res-title" id="fortune-title">暖光散步 × 甜滋滋收穫日</h3>
+            <div class="oracle-activity-box">
+              <strong>🍮 今日布丁狗陪你：</strong>
+              <span id="fortune-activity"></span>
+            </div>
+            <blockquote class="oracle-quote" id="fortune-quote"></blockquote>
+
+            <div class="oracle-lucky-row">
+              <div class="lucky-pill">
+                <span class="lucky-pill-k">幸運北歐小物</span>
+                <strong id="fortune-lucky-item">層疊暖光吊燈</strong>
+              </div>
+              <div class="lucky-pill">
+                <span class="lucky-pill-k">今日暖居色票</span>
+                <strong class="lucky-color-val">
+                  <span class="lucky-color-dot" id="fortune-color-dot"></span>
+                  <span id="fortune-color-name">焦糖金</span>
+                </strong>
+              </div>
+            </div>
+
+            <div class="oracle-share-bar">
+              <a
+                href="https://www.threads.com/@1130marc"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-primary oracle-threads-btn"
+                id="btn-share-fortune-threads"
+              >
+                分享到 Threads（@1130marc）↗
+              </a>
+              <button type="button" class="btn-secondary oracle-action-btn" id="btn-download-fortune">
+                下載分享圖卡 PNG ⬇
+              </button>
+              <button type="button" class="btn-secondary oracle-action-btn" id="btn-copy-fortune">
+                複製文案
+              </button>
+              <button type="button" class="btn-secondary oracle-action-btn" id="btn-redraw-fortune">
+                再抽一支 ↻
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: NORDIC OBJECT PERSONALITY QUIZ -->
+      <div class="oracle-panel" id="oracle-panel-quiz">
+        <div class="quiz-step-box" id="quiz-step-box">
+          <div class="quiz-progress-head">
+            <span class="quiz-progress-label" id="quiz-progress-text">問題 1 / 3</span>
+            <span class="quiz-progress-hint">憑直覺選最讓你放鬆的選項</span>
+          </div>
+          <div class="quiz-progress-track">
+            <div class="quiz-progress-fill" id="quiz-progress-fill"></div>
+          </div>
+          <h3 class="quiz-question-text" id="quiz-question-text"></h3>
+          <div class="quiz-options-list" id="quiz-options-list"></div>
+        </div>
+
+        <div class="quiz-result-box" id="quiz-result-box">
+          <div class="oracle-art-frame">
+            <img id="quiz-res-art" src="assets/weekly/week-02-fuji-houtou.jpg" alt="北歐生活小物測驗結果插畫" />
+            <span class="oracle-rank-badge" id="quiz-res-badge">NORDIC OBJECT · 01</span>
+          </div>
+          <div class="oracle-result-body">
+            <div class="oracle-res-kicker">YOUR NORDIC SOUL OBJECT · 測驗結果</div>
+            <h3 class="oracle-res-title" id="quiz-res-name"></h3>
+            <p class="quiz-res-tagline" id="quiz-res-tagline"></p>
+            <div class="quiz-res-tags" id="quiz-res-tags"></div>
+            <p class="quiz-res-desc" id="quiz-res-desc"></p>
+            <div class="oracle-activity-box" id="quiz-res-purin"></div>
+
+            <div class="oracle-share-bar">
+              <a
+                href="https://www.threads.com/@1130marc"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-primary oracle-threads-btn"
+                id="btn-share-quiz-threads"
+              >
+                分享測驗結果到 Threads ↗
+              </a>
+              <button type="button" class="btn-secondary oracle-action-btn" id="btn-download-quiz">
+                下載結果圖卡 PNG ⬇
+              </button>
+              <button type="button" class="btn-secondary oracle-action-btn" id="btn-restart-quiz">
+                再測一次 ↻
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SECTION 1C: MARC'S NORDIC LIVING GUIDE (馬克的暖居圖鑑 · 可愛 IP × 北歐美學)
+       ======================================================================== -->
+  <section id="nordic-guide" class="guide-section" aria-label="馬克的暖居圖鑑：北歐經典設計與永續生活故事">
+    <div class="guide-inner">
+      <div class="guide-header">
+        <div class="catalog-kicker">MARC’S NORDIC LIVING GUIDE · 可愛 IP × 北歐生活美學</div>
+        <h2 class="catalog-title">馬克的暖居圖鑑：把經典設計說成可愛的日常故事</h2>
+        <p class="catalog-lead">
+          不用背艱深名詞，跟著馬克與布丁狗一起用最白話的方式，認識能陪伴生活很久的北歐經典單椅、暖光吊燈與永續好物。
+        </p>
+      </div>
+
+      <div class="nordic-guide-grid" id="nordic-guide-grid"></div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SECTION 2: EDITORIAL PRODUCT COLLECTION SHOWCASE (布丁狗的藏寶櫃選物)
        ======================================================================== -->
   <section id="store-catalog" class="store-catalog" aria-label="精選商品一覽">
     <div class="catalog-inner">
       <div class="catalog-header">
-        <div class="catalog-kicker" id="catalog-kicker">COLLECTION &amp; STORY</div>
+        <div class="catalog-kicker" id="catalog-kicker">POMPOMPURIN’S TREASURE CABINET · 布丁狗的藏寶櫃</div>
         <h2 class="catalog-title" id="catalog-title">把可愛融入生活，餐桌與辦公桌都療癒。</h2>
         <p class="catalog-lead" id="catalog-lead"></p>
+        <div class="catalog-story-actions">
+          <a
+            href="https://myship.7-11.com.tw/general/detail/GM2612020565978"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="story-cta-pill is-gold"
+          >
+            🧸 去布丁狗的藏寶櫃逛逛（日本正版挑臉選物）↗
+          </a>
+          <a
+            href="https://www.threads.com/@1130marc"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="story-cta-pill"
+          >
+            💬 跟我們一起在 Threads 聊天（@1130marc）↗
+          </a>
+        </div>
       </div>
       <div class="catalog-grid" id="catalog-grid"></div>
     </div>
@@ -181,8 +611,28 @@
               rel="noopener noreferrer"
               class="host-threads-btn"
             >
-              Threads @1130marc ↗
+              跟我們一起在 Threads 聊天 ↗
             </a>
+            <a
+              href="https://myship.7-11.com.tw/general/detail/GM2612020565978"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="host-threads-btn is-gold-outline"
+            >
+              去布丁狗的藏寶櫃逛逛 ↗
+            </a>
+          </div>
+          <div class="host-pet-row">
+            <button type="button" class="pet-btn is-compact" data-pet-action="pat">
+              <span class="pet-btn-emoji" aria-hidden="true">🖐️</span>
+              <span class="pet-btn-label">摸摸布丁狗頭</span>
+              <span class="pet-btn-count" data-pet-count="pat">1,284</span>
+            </button>
+            <button type="button" class="pet-btn is-compact is-pudding" data-pet-action="pudding">
+              <span class="pet-btn-emoji" aria-hidden="true">🍮</span>
+              <span class="pet-btn-label">送一顆布丁</span>
+              <span class="pet-btn-count" data-pet-count="pudding">869</span>
+            </button>
           </div>
         </div>
       </div>
@@ -308,6 +758,16 @@
           <li>
             <button type="button" class="footer-link" data-footer-scene="gallery" id="fl-gallery">
               3D GALLERY &amp; WISH TREE · 畫廊與聖誕許願樹
+            </button>
+          </li>
+          <li>
+            <button type="button" class="footer-link" data-footer-action="oracle" id="fl-oracle">
+              DAILY HYGGE ORACLE · 今日暖居靈感籤＆北歐小物測驗
+            </button>
+          </li>
+          <li>
+            <button type="button" class="footer-link" data-footer-action="guide" id="fl-guide">
+              NORDIC LIVING GUIDE · 馬克的暖居圖鑑
             </button>
           </li>
           <li>
@@ -566,7 +1026,9 @@
 
       <div class="menu-section-label" id="menu-pages-label">QUICK LINKS · 頁面導覽</div>
       <div class="mood-preset-row">
-        <button type="button" class="mood-btn" id="menu-link-landing">極簡首頁</button>
+        <button type="button" class="mood-btn" id="menu-link-landing">暖居小劇場</button>
+        <button type="button" class="mood-btn" id="menu-link-oracle">靈感籤＆測驗</button>
+        <button type="button" class="mood-btn" id="menu-link-guide">暖居圖鑑</button>
         <button type="button" class="mood-btn" id="menu-link-weekly">每週更新</button>
         <button type="button" class="mood-btn" id="menu-link-board">同好交流板</button>
       </div>
@@ -613,7 +1075,7 @@
           rel="noopener noreferrer"
           class="menu-threads-btn"
         >
-          追蹤 Threads @1130marc ↗
+          跟我們一起在 Threads 聊天（@1130marc）↗
         </a>
       </div>
 
@@ -629,7 +1091,7 @@
           class="menu-store-link"
           id="menu-store-link"
         >
-          開啟 7-11 賣貨便官方賣場 ↗
+          去布丁狗的藏寶櫃逛逛（日本正版挑臉選物）↗
         </a>
       </div>
     </div>

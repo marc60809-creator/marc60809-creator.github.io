@@ -31,8 +31,12 @@ export function createUIController({
   const menuVinylToggle = document.getElementById('menu-vinyl-toggle');
   const menuVinylNext = document.getElementById('menu-vinyl-next');
   const menuLinkLanding = document.getElementById('menu-link-landing');
+  const menuLinkOracle = document.getElementById('menu-link-oracle');
+  const menuLinkGuide = document.getElementById('menu-link-guide');
   const menuLinkWeekly = document.getElementById('menu-link-weekly');
   const menuLinkBoard = document.getElementById('menu-link-board');
+  const oracleSection = document.getElementById('daily-oracle');
+  const guideSection = document.getElementById('nordic-guide');
   const catalogSection = document.getElementById('store-catalog');
   const catalogGrid = document.getElementById('catalog-grid');
   const weeklySection = document.getElementById('weekly-updates');
@@ -585,6 +589,18 @@ export function createUIController({
       scrollToPageTop();
     });
   }
+  if (menuLinkOracle) {
+    menuLinkOracle.addEventListener('click', () => {
+      closeMenu();
+      if (oracleSection) oracleSection.scrollIntoView({ behavior: 'smooth' });
+    });
+  }
+  if (menuLinkGuide) {
+    menuLinkGuide.addEventListener('click', () => {
+      closeMenu();
+      if (guideSection) guideSection.scrollIntoView({ behavior: 'smooth' });
+    });
+  }
   if (menuLinkWeekly) {
     menuLinkWeekly.addEventListener('click', () => {
       closeMenu();
@@ -627,7 +643,7 @@ export function createUIController({
     }
     if (activeLightboxIdx < 0) return;
     const item = WEEKLY_UPDATES[activeLightboxIdx];
-    hangArtworkOn3DWall(item.src, `${item.weekCode} · MARK & PURIN`);
+    hangArtworkOn3DWall(item.src, `${item.weekCode} · MARC & POMPOMPURIN`);
   });
 
   btnCloseDrawer.addEventListener('click', () => onResetView());
@@ -636,6 +652,8 @@ export function createUIController({
   btnActionPill.addEventListener('click', () => {
     if (activeProductId) {
       onResetView();
+    } else if (oracleSection) {
+      oracleSection.scrollIntoView({ behavior: 'smooth' });
     } else if (catalogSection) {
       catalogSection.scrollIntoView({ behavior: 'smooth' });
     }
@@ -657,6 +675,18 @@ export function createUIController({
     el.addEventListener('click', () => {
       scrollToPageTop();
       onResetView();
+    });
+  });
+
+  document.querySelectorAll('[data-footer-action="oracle"]').forEach((el) => {
+    el.addEventListener('click', () => {
+      if (oracleSection) oracleSection.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+
+  document.querySelectorAll('[data-footer-action="guide"]').forEach((el) => {
+    el.addEventListener('click', () => {
+      if (guideSection) guideSection.scrollIntoView({ behavior: 'smooth' });
     });
   });
 
@@ -906,6 +936,8 @@ export function createUIController({
     openWishDrawer,
     closeWishDrawer,
     applySceneUI,
+    applyMoodUI,
+    scrollToStageTop,
     updateVinylUI,
     getStrings: () => t(),
     hideIntro,

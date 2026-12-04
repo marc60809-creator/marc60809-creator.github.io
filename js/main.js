@@ -9,6 +9,7 @@ import { buildGalleryRoom } from './galleryRoom.js';
 import { buildStoreProducts } from './products3d.js';
 import { createVinylAudioEngine } from './vinylAudio.js';
 import { createUIController } from './ui.js';
+import { initStoryExperience } from './storyExperience.js';
 
 // Initialize Kettle-style minimalist floating Pompompurin landing cover
 initLandingCanvas(document.getElementById('landing-canvas'));
@@ -618,6 +619,20 @@ function animate(now) {
 
   renderer.render(scene, camera);
 }
+
+// Initialize Cozy Living-Room Theater, Daily Oracle & Quiz, Nordic Living Guide, and Pet/Pudding Counter
+initStoryExperience({
+  onJumpToScene: (sceneId, moodVal) => {
+    ui.scrollToStageTop();
+    if (sceneId && sceneId !== activeSceneId) {
+      ui.applySceneUI(sceneId);
+      switchScene(sceneId);
+    }
+    if (typeof moodVal === 'number') {
+      ui.applyMoodUI(moodVal);
+    }
+  },
+});
 
 requestAnimationFrame(animate);
 
