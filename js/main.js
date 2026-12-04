@@ -313,9 +313,9 @@ function switchScene(sceneId) {
     }
   }
 
-  // Widen orbit azimuth inside the 3-wall Art Gallery so visitors can view Left, Back & Right walls + Tree
-  controls.minAzimuthAngle = isGallery ? -Math.PI * 0.44 : -Math.PI * 0.46;
-  controls.maxAzimuthAngle = isGallery ? Math.PI * 0.44 : Math.PI * 0.46;
+  // Unlock full 360° orbit inside the Open-Sided Front/Back Art Gallery so visitors can spin freely to see both walls!
+  controls.minAzimuthAngle = isGallery ? -Infinity : -Math.PI * 0.46;
+  controls.maxAzimuthAngle = isGallery ? Infinity : Math.PI * 0.46;
 
   updateRoomMood(lastMoodT);
 
@@ -393,7 +393,13 @@ function hitTestActiveScene(clientX, clientY) {
   raycaster.setFromCamera(pointerNDC, camera);
 
   if (activeSceneId === 'gallery') {
-    const hits = raycaster.intersectObjects(interactiveGalleryRoots, true);
+    // Only raycast currently visible gallery objects (skip hidden cutaway wall!)
+    const visibleGalleryRoots = galleryRefs.clickableFrames
+      .filter((f) => f.group.parent && f.group.parent.visible)
+      .map((f) => f.group);
+    visibleGalleryRoots.push(galleryRefs.treeGroup);
+
+    const hits = raycaster.intersectObjects(visibleGalleryRoots, true);
     if (hits.length > 0) {
       const ud = hits[0].object.userData;
       if (ud.isWishTree) return { type: 'wishTree' };
@@ -544,6 +550,9 @@ function animate(now) {
       }
     }
   } else {
+    // Auto-cutaway front/back walls based on camera position so 360° viewing is never obstructed!
+    galleryRefs.updateWallVisibility(camera.position);
+
     // Animate 3D Gallery wall frame hover halos & twinkling Christmas Wishing Tree!
     for (const f of galleryRefs.clickableFrames) {
       const target = hoveredGalleryArtIdx === f.artworkIdx ? 1 : 0;
