@@ -48,23 +48,47 @@ scene.environmentIntensity = 0.45;
 
 let activeSceneId = 'dining';
 
+function isPortraitMobile() {
+  const w = container.clientWidth || window.innerWidth;
+  const h = container.clientHeight || window.innerHeight;
+  return w < 768 || w / h < 0.88;
+}
+
+function getResponsiveFov() {
+  const w = container.clientWidth || window.innerWidth;
+  const h = container.clientHeight || window.innerHeight;
+  const aspect = w / h;
+  if (aspect < 0.72) return 54;
+  if (aspect < 1.0) return 46;
+  return 38;
+}
+
+function getSceneCamera(key) {
+  const cam = SCENE_CAMERAS[key] || SCENE_CAMERAS.dining;
+  if (isPortraitMobile() && cam.mobilePos && cam.mobileTarget) {
+    return { pos: cam.mobilePos, target: cam.mobileTarget };
+  }
+  return { pos: cam.pos, target: cam.target };
+}
+
+const initCam = getSceneCamera('dining');
 const camera = new THREE.PerspectiveCamera(
-  38,
+  getResponsiveFov(),
   (container.clientWidth || window.innerWidth) / (container.clientHeight || window.innerHeight),
   0.08,
   40
 );
-camera.position.set(...SCENE_CAMERAS.dining.pos);
+camera.position.set(...initCam.pos);
 
 const controls = new OrbitControls(camera, renderer.domElement);
-controls.target.set(...SCENE_CAMERAS.dining.target);
+controls.target.set(...initCam.target);
 controls.enableDamping = true;
 controls.dampingFactor = 0.065;
 controls.enableZoom = false; // Allow native vertical scrolling across Landing -> 3D -> Showcase -> Board -> Footer
 controls.maxPolarAngle = Math.PI / 2 - 0.04;
 controls.minPolarAngle = 0.25;
 controls.minDistance = 0.85;
-controls.maxDistance = 5.4;
+controls.maxDistance = 6.8;
 controls.minAzimuthAngle = -Math.PI * 0.46;
 controls.maxAzimuthAngle = Math.PI * 0.46;
 controls.panSpeed = 0.5;
@@ -245,8 +269,8 @@ function focusProductCamera(entry) {
 
 function focusWishTreeCamera() {
   const isWide = window.innerWidth > 960;
-  const t = SCENE_CAMERAS.wishTree.target;
-  flyCameraTo(SCENE_CAMERAS.wishTree.pos, [t[0] + (isWide ? 0.35 : 0), t[1], t[2]]);
+  const cam = getSceneCamera('wishTree');
+  flyCameraTo(cam.pos, [cam.target[0] + (isWide ? 0.35 : 0), cam.target[1], cam.target[2]]);
 }
 
 function selectProduct(id) {
@@ -264,7 +288,7 @@ function selectProduct(id) {
 
 function resetView() {
   selectedProductId = null;
-  const cam = SCENE_CAMERAS[activeSceneId] || SCENE_CAMERAS.dining;
+  const cam = getSceneCamera(activeSceneId);
   flyCameraTo(cam.pos, cam.target);
   ui.closeProductDrawer();
   ui.closeWishDrawer();
@@ -290,15 +314,15 @@ function switchScene(sceneId) {
   }
 
   // Widen orbit azimuth inside the 3-wall Art Gallery so visitors can view Left, Back & Right walls + Tree
-  controls.minAzimuthAngle = isGallery ? -Math.PI * 0.42 : -Math.PI * 0.46;
-  controls.maxAzimuthAngle = isGallery ? Math.PI * 0.42 : Math.PI * 0.46;
+  controls.minAzimuthAngle = isGallery ? -Math.PI * 0.44 : -Math.PI * 0.46;
+  controls.maxAzimuthAngle = isGallery ? Math.PI * 0.44 : Math.PI * 0.46;
 
   updateRoomMood(lastMoodT);
 
   if (isGallery) {
     selectedProductId = null;
     ui.closeProductDrawer();
-    const cam = SCENE_CAMERAS.gallery;
+    const cam = getSceneCamera('gallery');
     flyCameraTo(cam.pos, cam.target);
   } else {
     ui.closeWishDrawer();
@@ -306,7 +330,7 @@ function switchScene(sceneId) {
       const entry = productMap.get(selectedProductId);
       if (entry) focusProductCamera(entry);
     } else {
-      const cam = SCENE_CAMERAS[sceneId];
+      const cam = getSceneCamera(sceneId);
       flyCameraTo(cam.pos, cam.target);
     }
   }
@@ -459,9 +483,16 @@ renderer.domElement.addEventListener('pointerup', (e) => {
 window.addEventListener('resize', () => {
   const w = container.clientWidth || window.innerWidth;
   const h = container.clientHeight || window.innerHeight;
+  camera.fov = getResponsiveFov();
   camera.aspect = w / h;
   camera.updateProjectionMatrix();
   renderer.setSize(w, h);
+  if (!selectedProductId && !camTransition.active) {
+    const cam = getSceneCamera(activeSceneId);
+    camera.position.set(...cam.pos);
+    controls.target.set(...cam.target);
+    controls.update();
+  }
 });
 
 const clock = new THREE.Clock();
