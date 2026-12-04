@@ -284,7 +284,7 @@ export function createUIController({
       card.querySelector('.weekly-thumb-btn').addEventListener('click', () => openLightbox(idx));
       card.querySelector('.weekly-zoom-btn').addEventListener('click', () => openLightbox(idx));
       card.querySelector('.weekly-hang-btn').addEventListener('click', () => {
-        hangArtworkOn3DWall(item.src, `${item.weekCode} · MARK & PURIN`);
+        hangArtworkOn3DWall(item.src, `${item.weekCode} · MARC & POMPOMPURIN`);
       });
 
       weeklyGrid.appendChild(card);
@@ -605,7 +605,7 @@ export function createUIController({
 
   if (btnFrameAvatar) {
     btnFrameAvatar.addEventListener('click', () => {
-      hangArtworkOn3DWall(STORE_INFO.avatarImage, 'MARK & PURIN · HOME GALLERY');
+      hangArtworkOn3DWall(STORE_INFO.avatarImage, 'MARC & POMPOMPURIN · HOME GALLERY');
     });
   }
 
@@ -876,7 +876,7 @@ export function createUIController({
       openCustomPhotoLightbox({
         src: STORE_INFO.avatarImage,
         weekCode: 'PERSONAL',
-        tag: 'Mark & Pompompurin',
+        tag: 'Marc & Pompompurin',
         title: t().weeklyHostName,
         caption: t().weeklyHostDesc,
       });

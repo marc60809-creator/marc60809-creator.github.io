@@ -207,7 +207,7 @@ export function buildGalleryRoom(scene) {
     {
       artworkIdx: -1, // Mark & Pompompurin Avatar
       src: STORE_INFO.avatarImage,
-      label: 'MARK & POMPOMPURIN',
+      label: 'MARC & POMPOMPURIN',
       pos: [-0.36, 0.68, -2.31],
       rotY: 0,
       w: 1.06,

@@ -442,7 +442,7 @@ export function createVinylDiscTexture() {
   ctx.font = '700 17px "Segoe UI", sans-serif';
   ctx.fillText('MERRY XMAS', cx, cy - 28);
   ctx.font = '600 12px "Segoe UI", sans-serif';
-  ctx.fillText('MARK & POMPOMPURIN', cx, cy + 44);
+  ctx.fillText('MARC & POMPOMPURIN', cx, cy + 44);
 
   // Spindle hole
   ctx.fillStyle = '#E5C675';

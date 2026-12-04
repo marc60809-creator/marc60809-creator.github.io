@@ -6,7 +6,7 @@ const LIKED_KEY = 'mark_purin_fan_liked_v1';
 const FALLBACK_POSTS = [
   {
     id: 'seed-mark-welcome',
-    author: '馬克 Mark（站長）',
+    author: '馬克 Marc（站長）',
     tag: 'purin',
     message:
       '歡迎來到布丁狗與馬克的同好交流板！這裡留給真正喜歡布丁狗、三麗鷗與吉伊卡哇的大家，歡迎留言打招呼、分享你的杯子擺桌實拍或收藏戰利品，一起把這裡變成最溫馨的療癒小園地 🍮✨',

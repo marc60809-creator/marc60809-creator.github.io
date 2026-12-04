@@ -1,4 +1,4 @@
-# 布丁狗與馬克（Mark & Pompompurin）｜3D 溫馨居家、辦公桌、畫廊與聖誕許願樹
+# 布丁狗與馬克（Marc & Pompompurin）｜3D 溫馨居家、辦公桌、畫廊與聖誕許願樹
 
 純靜態 Three.js 互動 3D 個人首頁與選物空間：
 - **Kettle 極簡白金 Pompompurin 互動首頁**

@@ -5,7 +5,7 @@ const WISH_STORAGE_KEY = 'mark_pompompurin_wishes_v1';
 const FALLBACK_WISHES = [
   {
     id: 'wish-seed-mark',
-    author: '馬克 Mark',
+    author: '馬克 Marc',
     wish: '希望來到布丁狗與馬克小天地的每一個人，今年冬天都能平安快樂、抽到最喜歡的三麗鷗與吉伊卡哇小物！🎄✨',
     color: 'gold',
     createdAt: '12/04 12:00',

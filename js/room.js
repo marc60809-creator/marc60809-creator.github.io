@@ -447,7 +447,7 @@ export function buildCozyRoom(scene) {
   frameGroup.add(artFrame, artCanvas);
   roomGroup.add(frameGroup);
 
-  function setWallArtwork(imageSrc, captionLabel = 'MARK & PURIN') {
+  function setWallArtwork(imageSrc, captionLabel = 'MARC & POMPOMPURIN') {
     const img = new Image();
     img.crossOrigin = 'anonymous';
     img.onload = () => {
@@ -491,8 +491,8 @@ export function buildCozyRoom(scene) {
     img.src = imageSrc;
   }
 
-  // Default: hang Mark & Purin's personal avatar artwork on the 3D home wall!
-  setWallArtwork('assets/weekly/mark-purin-avatar.jpg', 'MARK & PURIN · HOME GALLERY');
+  // Default: hang Marc & Pompompurin's personal avatar artwork on the 3D home wall!
+  setWallArtwork('assets/weekly/mark-purin-avatar.jpg', 'MARC & POMPOMPURIN · HOME GALLERY');
 
   // ------------------------------------------------------------------
   // 6. OVERHEAD WARM CERAMIC & BRASS PENDANT LAMP
