@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>布丁狗與馬克｜3D 溫馨居家、辦公桌選物與每週更新</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- Subtle Intro Veil -->
+  <div id="intro-veil" class="intro-veil">
+    <div class="intro-mark">
+      <img
+        src="assets/weekly/mark-purin-avatar.jpg"
+        alt="布丁狗與馬克"
+        class="intro-avatar"
+      />
+      <div class="intro-title">MARK &amp; POMPOMPURIN</div>
+      <div class="intro-sub" id="intro-sub">歡迎來到 Pompompurin &amp; Mark 的空間…</div>
+    </div>
+  </div>
+
+  <!-- Minimalist Single Top-Right Floating Menu Button (Kettle Signature) -->
+  <button
+    type="button"
+    id="floating-menu-fab"
+    class="floating-menu-fab is-visible"
+    aria-label="開啟主選單"
+    aria-expanded="false"
+  >
+    <span></span><span></span><span></span>
+  </button>
+
+  <!-- ========================================================================
+       SECTION 0: KETTLE-STYLE MINIMALIST POMPOMPURIN LANDING COVER (100vh)
+       Clean open center canvas — navigation lives cleanly in the top pill bar!
+       ======================================================================== -->
+  <section id="landing-cover" class="landing-cover" aria-label="布丁狗與馬克極簡互動首頁">
+    <canvas id="landing-canvas" aria-hidden="true"></canvas>
+
+    <!-- Bottom-Left Kettle Signature Minimalist Thermometer Graphic -->
+    <div class="landing-meter-deco" aria-hidden="true">
+      <div class="landing-meter-stem"></div>
+      <div class="landing-meter-bulb"></div>
+    </div>
+
+    <!-- Bottom-Right Kettle Signature Golden SCROLL ↓ Pill -->
+    <button type="button" class="action-pill landing-scroll-pill" id="btn-landing-scroll">
+      <span>SCROLL</span>
+      <span class="action-pill-circle">↓</span>
+    </button>
+  </section>
+
+  <!-- ========================================================================
+       SECTION 1: FULL-VIEWPORT 3D INTERACTIVE STAGE (DINING / OFFICE / GALLERY)
+       ======================================================================== -->
+  <section id="stage-hero" class="stage-hero" aria-label="3D 溫馨居家、辦公桌與畫廊許願樹互動場景">
+    <div id="canvas-container"></div>
+
+    <!-- Floating 3D Space Switcher Pill (3 Complete 3D Rooms!) -->
+    <div class="scene-switcher" role="group" aria-label="切換 3D 空間場景">
+      <button type="button" class="scene-btn is-active" data-scene="dining" id="btn-scene-dining">
+        <span class="scene-icon" aria-hidden="true">⌂</span>
+        <span id="label-scene-dining">居家餐桌</span>
+      </button>
+      <button type="button" class="scene-btn" data-scene="office" id="btn-scene-office">
+        <span class="scene-icon" aria-hidden="true">⌨</span>
+        <span id="label-scene-office">辦公桌</span>
+      </button>
+      <button type="button" class="scene-btn" data-scene="gallery" id="btn-scene-gallery">
+        <span class="scene-icon" aria-hidden="true">🎄</span>
+        <span id="label-scene-gallery">3D 畫廊＆許願樹</span>
+      </button>
+    </div>
+
+    <!-- Gallery-only Quick Wish Tree Button -->
+    <button type="button" class="gallery-wish-fab" id="btn-open-wish-tree">
+      <span id="label-gallery-wish">🎄 聖誕樹許願</span>
+    </button>
+
+    <!-- Cozy Christmas Vinyl Music Player Pill -->
+    <div class="vinyl-hud" id="vinyl-hud" aria-label="客廳聖誕黑膠唱片播放器">
+      <button type="button" class="vinyl-play-btn" id="btn-vinyl-toggle" title="播放／暫停聖誕黑膠">
+        <span class="vinyl-disc-icon" id="vinyl-disc-icon" aria-hidden="true"></span>
+        <span class="vinyl-track-text" id="vinyl-track-text">點擊播放聖誕黑膠 ♪</span>
+      </button>
+      <button type="button" class="vinyl-next-btn" id="btn-vinyl-next" title="下一首聖誕曲目" aria-label="切換下一首聖誕歌曲">
+        ⏭
+      </button>
+    </div>
+
+    <!-- Editorial Caption -->
+    <div id="hero-caption" class="hero-caption">
+      <div class="hero-kicker" id="hero-kicker">©nagano 正版授權 · 500ml 迷你奶茶冰霸保溫杯</div>
+      <h1 class="hero-heading" id="hero-heading">把療癒日常，擺上家裡的原木餐桌。</h1>
+    </div>
+
+    <!-- Bottom-Left Kettle-Style Vertical Lighting/Warmth Meter -->
+    <aside class="warmth-meter" aria-label="光影氛圍調整">
+      <div class="meter-track-shell">
+        <div class="meter-fill" id="meter-fill"></div>
+        <input
+          type="range"
+          id="warmth-slider"
+          min="0"
+          max="100"
+          value="28"
+          aria-label="光影溫度：從晨光到暖夜"
+        />
+      </div>
+      <div class="meter-bulb" id="meter-bulb" title="點擊切換晨光／午後／暖夜"></div>
+      <div class="meter-label" id="meter-label">晨光</div>
+    </aside>
+
+    <!-- Bottom-Center Interactive Guide Pill -->
+    <div class="interaction-hint" id="interaction-hint">
+      <span class="hint-dot"></span>
+      <span id="hint-text">拖曳可旋轉居家視角 · 點擊原木桌上的商品查看詳情</span>
+    </div>
+
+    <!-- Bottom-Right Kettle-Style SCROLL ↓ / Back Pill -->
+    <button type="button" id="btn-action-pill" class="action-pill">
+      <span id="action-pill-label">SCROLL</span>
+      <span class="action-pill-circle" id="action-pill-icon">↓</span>
+    </button>
+  </section>
+
+  <!-- ========================================================================
+       SECTION 2: EDITORIAL PRODUCT COLLECTION SHOWCASE
+       ======================================================================== -->
+  <section id="store-catalog" class="store-catalog" aria-label="精選商品一覽">
+    <div class="catalog-inner">
+      <div class="catalog-header">
+        <div class="catalog-kicker" id="catalog-kicker">COLLECTION &amp; STORY</div>
+        <h2 class="catalog-title" id="catalog-title">把可愛融入生活，餐桌與辦公桌都療癒。</h2>
+        <p class="catalog-lead" id="catalog-lead"></p>
+      </div>
+      <div class="catalog-grid" id="catalog-grid"></div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SECTION 2B: PERSONAL HOMEPAGE & WEEKLY UPDATES GALLERY (布丁狗與馬克)
+       ======================================================================== -->
+  <section id="weekly-updates" class="weekly-section" aria-label="布丁狗與馬克每週更新畫廊">
+    <div class="weekly-inner">
+      <!-- Personal Homepage Host Card -->
+      <div class="host-card">
+        <div class="host-avatar-wrap">
+          <img
+            src="assets/weekly/mark-purin-avatar.jpg"
+            alt="布丁狗與馬克個人首頁頭像"
+            class="host-avatar"
+          />
+        </div>
+        <div class="host-info">
+          <div class="host-badge" id="weekly-host-badge">PERSONAL HOMEPAGE · 站長介紹</div>
+          <h2 class="host-name" id="weekly-host-name">布丁狗與馬克（Mark &amp; Purin）</h2>
+          <p class="host-desc" id="weekly-host-desc"></p>
+          <div class="host-actions">
+            <button type="button" class="host-wall-btn" id="btn-frame-avatar">
+              <span id="weekly-avatar-btn">將馬克與布丁狗掛上 3D 牆面</span> ↑
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Weekly Updates Gallery Header -->
+      <div class="weekly-header">
+        <div class="catalog-kicker" id="weekly-kicker">WEEKLY UPDATES · 每週更新</div>
+        <h2 class="catalog-title" id="weekly-title">布丁狗與馬克的每週療癒畫廊</h2>
+      </div>
+
+      <!-- 8-Card Weekly Gallery Grid -->
+      <div class="weekly-grid" id="weekly-grid"></div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SECTION 2C: FAN COMMUNITY BOARD & PHOTO GUESTBOOK (同好交流板)
+       ======================================================================== -->
+  <section id="community-board" class="board-section" aria-label="布丁狗與馬克同好留言與照片交流板">
+    <div class="board-inner">
+      <div class="board-header">
+        <div class="catalog-kicker" id="board-kicker">COMMUNITY BOARD · 同好交流板</div>
+        <h2 class="catalog-title" id="board-title">分享你的收藏照片與療癒日常</h2>
+        <p class="catalog-lead" id="board-lead"></p>
+      </div>
+
+      <div class="board-layout">
+        <!-- Left Sticky Composer Card -->
+        <div class="board-composer">
+          <h3 class="board-form-title" id="board-form-title">留下你的心情或分享照片</h3>
+          <form id="board-form" class="board-form">
+            <div class="board-field">
+              <label for="board-author" id="board-author-label">你的暱稱</label>
+              <input
+                type="text"
+                id="board-author"
+                maxlength="24"
+                placeholder="例如：布丁控小美、吉伊粉絲…"
+              />
+            </div>
+
+            <div class="board-field">
+              <label id="board-tag-label">最愛角色標籤</label>
+              <div class="board-tag-picker" id="board-tag-picker"></div>
+            </div>
+
+            <div class="board-field">
+              <label for="board-message" id="board-msg-label">想對大家說的話</label>
+              <textarea
+                id="board-message"
+                rows="4"
+                maxlength="500"
+                placeholder="分享你的擺桌實拍、收藏心得，或想跟馬克許願的新品…"
+                required
+              ></textarea>
+            </div>
+
+            <div class="board-field">
+              <label id="board-photo-label">放上照片（選填，支援拖曳或點擊上傳）</label>
+              <label class="board-dropzone" id="board-dropzone" for="board-photo-input">
+                <input
+                  type="file"
+                  id="board-photo-input"
+                  accept="image/jpeg,image/png,image/webp"
+                  hidden
+                />
+                <span class="dropzone-icon" aria-hidden="true">📷</span>
+                <span class="dropzone-text" id="board-drop-text">點擊選擇照片，或將圖片拖曳到這裡</span>
+                <span class="dropzone-hint" id="board-drop-hint">支援 JPG / PNG / WebP，系統會自動優化圖片大小</span>
+              </label>
+
+              <div class="board-photo-preview" id="board-photo-preview">
+                <img id="board-preview-img" src="" alt="上傳照片預覽" />
+                <button type="button" class="preview-remove-btn" id="btn-remove-photo" aria-label="移除照片">✕</button>
+              </div>
+            </div>
+
+            <div class="board-form-status" id="board-form-status" role="status" aria-live="polite"></div>
+
+            <button type="submit" class="btn-primary board-submit-btn" id="btn-board-submit">
+              發布到交流板 ✦
+            </button>
+          </form>
+        </div>
+
+        <!-- Right Fan Feed Column -->
+        <div class="board-feed-col">
+          <div class="board-feed-toolbar">
+            <div class="board-filter-bar" id="board-filter-bar"></div>
+            <span class="board-post-count" id="board-post-count">共 3 則同好分享</span>
+          </div>
+          <div class="board-feed" id="board-feed"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SECTION 3: KETTLE-STYLE WARM GOLDEN-OCHRE SITE MAP FOOTER
+       ======================================================================== -->
+  <footer id="site-footer" class="site-footer" role="contentinfo">
+    <div class="footer-inner">
+      <div class="footer-kicker" id="footer-sitemap-label">SITE MAP</div>
+
+      <div class="footer-columns">
+        <!-- Left Column: Pages, Scenes & 3D Products -->
+        <ul class="footer-col">
+          <li>
+            <button type="button" class="footer-link" data-footer-action="home" id="fl-home">
+              HOME · 布丁狗與馬克首頁
+            </button>
+          </li>
+          <li>
+            <button type="button" class="footer-link" data-footer-scene="dining" id="fl-dining">
+              DINING TABLE · 居家餐桌場景
+            </button>
+          </li>
+          <li>
+            <button type="button" class="footer-link" data-footer-scene="office" id="fl-office">
+              OFFICE DESK · 辦公桌場景
+            </button>
+          </li>
+          <li>
+            <button type="button" class="footer-link" data-footer-scene="gallery" id="fl-gallery">
+              3D GALLERY &amp; WISH TREE · 畫廊與聖誕許願樹
+            </button>
+          </li>
+          <li>
+            <button type="button" class="footer-link" data-footer-action="weekly" id="fl-weekly">
+              WEEKLY UPDATES · 每週更新畫廊
+            </button>
+          </li>
+          <li>
+            <button type="button" class="footer-link" data-footer-action="board" id="fl-board">
+              COMMUNITY BOARD · 同好留言交流板
+            </button>
+          </li>
+          <li>
+            <button type="button" class="footer-link" data-footer-product="chiikawa" id="fl-chiikawa">
+              CHIIKAWA · 吉伊
+            </button>
+          </li>
+          <li>
+            <button type="button" class="footer-link" data-footer-product="usagi" id="fl-usagi">
+              USAGI · 烏薩奇
+            </button>
+          </li>
+          <li>
+            <button type="button" class="footer-link" data-footer-product="hachiware" id="fl-hachiware">
+              HACHIWARE · 小八貓
+            </button>
+          </li>
+          <li>
+            <button type="button" class="footer-link" data-footer-product="bundle" id="fl-bundle">
+              FULL SET × 3 · 三款合購組
+            </button>
+          </li>
+        </ul>
+
+        <!-- Right Column: External Channels, Lighting Moods & Brand Signature -->
+        <ul class="footer-col">
+          <li>
+            <a
+              href="https://myship.7-11.com.tw/general/detail/GM2612020565978"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="footer-link"
+            >
+              <span id="fl-shop">7-11 MYSHIP 賣貨便賣場</span>
+              <svg class="ext-icon" viewBox="0 0 16 16" aria-hidden="true">
+                <rect x="2" y="5" width="8" height="8" rx="1" fill="none" stroke="currentColor" stroke-width="1.6" />
+                <path d="M6 5V3a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-2" fill="none" stroke="currentColor" stroke-width="1.6" />
+              </svg>
+            </a>
+          </li>
+          <li>
+            <a
+              href="https://line.me/ti/g2/wpY5b3jv6jwWVgcFJnGzIfjkyni3bZEwsmLZhA?utm_source=invitation&utm_medium=link_copy&utm_campaign=default"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="footer-link"
+            >
+              <span id="fl-line">LINE 社群：三麗鷗、吉伊卡哇園地</span>
+              <svg class="ext-icon" viewBox="0 0 16 16" aria-hidden="true">
+                <rect x="2" y="5" width="8" height="8" rx="1" fill="none" stroke="currentColor" stroke-width="1.6" />
+                <path d="M6 5V3a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-2" fill="none" stroke="currentColor" stroke-width="1.6" />
+              </svg>
+            </a>
+          </li>
+          <li>
+            <button type="button" class="footer-link" data-footer-mood="20" id="fl-mood-morning">
+              MOOD · 晨光 08:30
+            </button>
+          </li>
+          <li>
+            <button type="button" class="footer-link" data-footer-mood="55" id="fl-mood-afternoon">
+              MOOD · 暖陽午後
+            </button>
+          </li>
+          <li>
+            <button type="button" class="footer-link" data-footer-mood="92" id="fl-mood-evening">
+              MOOD · 溫馨晚間
+            </button>
+          </li>
+          <li class="footer-lang-item">
+            <button type="button" class="footer-lang-btn is-active" data-lang="zh">繁體中文</button>
+            <span class="footer-lang-sep">/</span>
+            <button type="button" class="footer-lang-btn" data-lang="en">English</button>
+            <span class="footer-lang-sep">/</span>
+            <button type="button" class="footer-lang-btn" data-lang="ja">日本語</button>
+          </li>
+          <li class="footer-brand-sig">MARK &amp; POMPOMPURIN</li>
+        </ul>
+      </div>
+
+      <!-- Policies & Notices Block (Matching Kettle's lower legal & guidelines block) -->
+      <div class="footer-policies">
+        <a
+          href="https://myship.7-11.com.tw/general/detail/GM2612020565978"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="footer-policy-link is-bold"
+        >
+          <span id="fl-policy-1">SHOPPING &amp; RETURN POLICY · 出貨與個人飲水衛生用品退換貨規範</span>
+          <svg class="ext-icon ext-icon-sm" viewBox="0 0 16 16" aria-hidden="true">
+            <rect x="2" y="5" width="8" height="8" rx="1" fill="none" stroke="currentColor" stroke-width="1.6" />
+            <path d="M6 5V3a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-2" fill="none" stroke="currentColor" stroke-width="1.6" />
+          </svg>
+        </a>
+        <p class="footer-policy-text" id="fl-policy-2">
+          開箱錄影保障權益說明（收貨請從未拆封外箱一鏡到底錄影）
+        </p>
+        <a
+          href="https://line.me/ti/g2/wpY5b3jv6jwWVgcFJnGzIfjkyni3bZEwsmLZhA?utm_source=invitation&utm_medium=link_copy&utm_campaign=default"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="footer-policy-link"
+          id="fl-policy-3"
+        >
+          LINE 社群版面禮儀與公開商品交流規範（私人事項請善用私訊）
+        </a>
+      </div>
+
+      <!-- Bottom Copyright & White Circular Back-to-Top Button -->
+      <div class="footer-bottom">
+        <div class="footer-copyright" id="footer-copyright">
+          © 2026 三麗鷗、吉伊卡哇園地 · CHIIKAWA TABLE
+        </div>
+        <button
+          type="button"
+          id="btn-scroll-top"
+          class="scroll-top-circle"
+          aria-label="回到頁面頂端"
+          title="回到 3D 空間頂端"
+        >
+          ↑
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Hover Floating Tag following pointer over 3D products -->
+  <div id="hover-tooltip" class="hover-tooltip" aria-hidden="true">
+    <span class="tooltip-badge" id="tooltip-badge">VIEW DETAILS</span>
+    <span class="tooltip-name" id="tooltip-name">吉伊</span>
+    <span class="tooltip-price" id="tooltip-price">NT$450</span>
+  </div>
+
+  <!-- Right-Hand Product Information Slide-Over Drawer -->
+  <aside id="product-drawer" class="product-drawer" aria-hidden="true" aria-label="商品詳細資訊">
+    <div class="drawer-header">
+      <div class="drawer-header-meta">
+        <span class="drawer-pill-tag" id="drawer-badge">人氣熱銷</span>
+        <span class="drawer-stock" id="drawer-stock">現貨剩餘 3 件</span>
+      </div>
+      <button type="button" id="btn-close-drawer" class="drawer-close-btn" aria-label="關閉商品資訊">
+        ✕
+      </button>
+    </div>
+
+    <div class="drawer-body">
+      <div class="variant-switcher" id="variant-switcher" role="tablist" aria-label="切換桌上商品"></div>
+
+      <div class="gallery-wrap">
+        <div class="gallery-main">
+          <img id="gallery-main-img" src="" alt="" />
+          <div class="gallery-caption" id="gallery-caption"></div>
+        </div>
+        <div class="gallery-thumbs" id="gallery-thumbs"></div>
+      </div>
+
+      <div class="product-heading-block">
+        <div class="product-variant-sub" id="drawer-variant-label"></div>
+        <h2 class="product-title" id="drawer-title"></h2>
+        <p class="product-subtitle" id="drawer-subtitle"></p>
+
+        <div class="price-row">
+          <span class="price-current" id="drawer-price">NT$450</span>
+          <span class="price-original" id="drawer-original-price"></span>
+          <span class="price-save" id="drawer-save-tag"></span>
+        </div>
+      </div>
+
+      <p class="product-desc" id="drawer-desc"></p>
+      <div class="spec-grid" id="drawer-specs"></div>
+      <ul class="feature-list" id="drawer-features"></ul>
+
+      <a
+        href="https://line.me/ti/g2/wpY5b3jv6jwWVgcFJnGzIfjkyni3bZEwsmLZhA?utm_source=invitation&utm_medium=link_copy&utm_campaign=default"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="line-community-banner"
+      >
+        <div class="line-banner-left">
+          <span class="line-banner-tag" id="line-banner-tag">LINE OPENCHAT</span>
+          <div class="line-banner-title" id="line-banner-title">加入「三麗鷗、吉伊卡哇園地」</div>
+          <div class="line-banner-sub" id="line-banner-sub">看最新商品實拍、新品到貨與公開商品資訊交流</div>
+        </div>
+        <span class="line-banner-arrow" id="line-banner-btn">加入 ↗</span>
+      </a>
+
+      <div class="policy-box">
+        <div class="policy-title" id="policy-title">出貨與購物須知</div>
+        <p id="drawer-shipping"></p>
+        <p class="policy-hygiene" id="drawer-hygiene"></p>
+      </div>
+    </div>
+
+    <div class="drawer-footer">
+      <button type="button" id="btn-back-room" class="btn-secondary">回到全景</button>
+      <a
+        id="btn-buy-now"
+        href="https://myship.7-11.com.tw/general/detail/GM2612020565978"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-primary"
+      >
+        前往 7-11 賣貨便下單 ↗
+      </a>
+    </div>
+  </aside>
+
+  <!-- Kettle-Style Slide-Over Main Menu & Store Info Drawer -->
+  <div id="menu-backdrop" class="menu-backdrop"></div>
+  <aside id="menu-drawer" class="menu-drawer" aria-hidden="true" aria-label="賣場導覽選單">
+    <div class="menu-top">
+      <div class="menu-brand-wrap">
+        <img src="assets/weekly/mark-purin-avatar.jpg" alt="Mark & Pompompurin" class="brand-avatar" />
+        <span class="menu-brand">MARK &amp; POMPOMPURIN</span>
+      </div>
+      <button type="button" id="btn-close-menu" class="drawer-close-btn" aria-label="關閉選單">✕</button>
+    </div>
+
+    <div class="menu-content">
+      <div class="menu-section-label" id="menu-scene-label">SCENE SPACE · 切換 3D 空間</div>
+      <div class="mood-preset-row">
+        <button type="button" class="mood-btn menu-scene-btn is-active" data-scene="dining" id="menu-scene-dining">
+          居家餐桌
+        </button>
+        <button type="button" class="mood-btn menu-scene-btn" data-scene="office" id="menu-scene-office">
+          辦公桌
+        </button>
+        <button type="button" class="mood-btn menu-scene-btn" data-scene="gallery" id="menu-scene-gallery">
+          3D 畫廊＆許願樹
+        </button>
+      </div>
+
+      <div class="menu-section-label" id="menu-pages-label">QUICK LINKS · 頁面導覽</div>
+      <div class="mood-preset-row">
+        <button type="button" class="mood-btn" id="menu-link-landing">極簡首頁</button>
+        <button type="button" class="mood-btn" id="menu-link-weekly">每週更新</button>
+        <button type="button" class="mood-btn" id="menu-link-board">同好交流板</button>
+      </div>
+
+      <div class="menu-section-label" id="menu-vinyl-label">CHRISTMAS VINYL · 黑膠唱片機</div>
+      <div class="menu-vinyl-row">
+        <button type="button" class="mood-btn" id="menu-vinyl-toggle">▶ 播放聖誕黑膠</button>
+        <button type="button" class="mood-btn" id="menu-vinyl-next">⏭ 換下一首</button>
+      </div>
+
+      <div class="menu-section-label" id="menu-products-label">TABLE COLLECTION · 桌上商品</div>
+      <div class="menu-gold-blocks" id="menu-product-links"></div>
+
+      <div class="menu-section-label" id="menu-mood-label">LIGHTING MOOD · 光影氛圍</div>
+      <div class="mood-preset-row">
+        <button type="button" class="mood-btn" data-mood="20" id="mood-btn-morning">晨光 08:30</button>
+        <button type="button" class="mood-btn" data-mood="55" id="mood-btn-afternoon">暖陽午後</button>
+        <button type="button" class="mood-btn" data-mood="92" id="mood-btn-evening">溫馨晚間</button>
+      </div>
+
+      <div class="menu-section-label" id="menu-lang-label">LANGUAGE · 語言切換</div>
+      <div class="mood-preset-row">
+        <button type="button" class="mood-btn menu-lang-btn is-active" data-lang="zh">繁體中文</button>
+        <button type="button" class="mood-btn menu-lang-btn" data-lang="en">English</button>
+        <button type="button" class="mood-btn menu-lang-btn" data-lang="ja">日本語</button>
+      </div>
+
+      <div class="menu-section-label" id="menu-line-label">LINE COMMUNITY · 官方社群</div>
+      <div class="menu-line-card">
+        <div class="menu-line-title" id="menu-line-title">三麗鷗、吉伊卡哇園地</div>
+        <p id="menu-line-desc">專為回覆商品圖片資訊與分享最新到貨商品打造，歡迎加入一起逛新品！（版面維持純粹商品資訊交流，私人事項請使用私訊）</p>
+        <a
+          href="https://line.me/ti/g2/wpY5b3jv6jwWVgcFJnGzIfjkyni3bZEwsmLZhA?utm_source=invitation&utm_medium=link_copy&utm_campaign=default"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="menu-line-btn"
+          id="menu-line-cta"
+        >
+          加入 LINE 社群 ↗
+        </a>
+      </div>
+
+      <div class="menu-section-label" id="menu-notice-label">STORE NOTICE · 賣場說明</div>
+      <div class="menu-notice-card">
+        <p><strong id="menu-notice-title">吉伊卡哇-迷你奶茶冰霸杯（500ml）</strong></p>
+        <p id="menu-notice-body1">©nagano 正版授權商品（型號 CI-8060），附原廠彩盒包裝、同色系吸管與防塵套。</p>
+        <p id="menu-notice-body2">下單後約 1～2 個工作天出貨，收貨拆箱請全程錄影以保障雙方權益。</p>
+        <a
+          href="https://myship.7-11.com.tw/general/detail/GM2612020565978"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="menu-store-link"
+          id="menu-store-link"
+        >
+          開啟 7-11 賣貨便官方賣場 ↗
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Christmas Wishing Tree Interactive Slide-Over Drawer -->
+  <aside id="wish-drawer" class="product-drawer wish-drawer" aria-hidden="true" aria-label="聖誕許願樹">
+    <div class="drawer-header">
+      <div class="drawer-header-meta">
+        <span class="drawer-pill-tag" id="wish-drawer-badge">CHRISTMAS WISH TREE</span>
+      </div>
+      <button type="button" id="btn-close-wish" class="drawer-close-btn" aria-label="關閉許願面板">✕</button>
+    </div>
+
+    <div class="drawer-body">
+      <div class="wish-intro-block">
+        <h2 class="product-title" id="wish-drawer-title">🎄 聖誕許願樹</h2>
+        <p class="product-subtitle" id="wish-drawer-sub">
+          寫下你的心願，立刻掛上一顆發光的 3D 許願吊飾在畫廊聖誕樹上！
+        </p>
+      </div>
+
+      <form id="wish-form" class="board-form">
+        <div class="board-field">
+          <label for="wish-author" id="wish-author-label">許願人暱稱</label>
+          <input type="text" id="wish-author" maxlength="20" placeholder="例如：布丁控、馬克的朋友…" />
+        </div>
+
+        <div class="board-field">
+          <label for="wish-text" id="wish-text-label">你的聖誕願望</label>
+          <textarea id="wish-text" rows="3" maxlength="180" placeholder="寫下今年最想實現的小願望或祝福…" required></textarea>
+        </div>
+
+        <div class="board-field">
+          <label id="wish-color-label">選擇許願吊飾顏色</label>
+          <div class="wish-color-row">
+            <button type="button" class="wish-color-btn is-active" data-wish-color="gold" title="暖金星">
+              <span style="background:#DFB64D"></span>
+            </button>
+            <button type="button" class="wish-color-btn" data-wish-color="pink" title="櫻花粉">
+              <span style="background:#EE9BB5"></span>
+            </button>
+            <button type="button" class="wish-color-btn" data-wish-color="yellow" title="布丁黃">
+              <span style="background:#F6DF78"></span>
+            </button>
+            <button type="button" class="wish-color-btn" data-wish-color="blue" title="天空藍">
+              <span style="background:#82BFEA"></span>
+            </button>
+          </div>
+        </div>
+
+        <div class="board-form-status" id="wish-status" role="status" aria-live="polite"></div>
+
+        <button type="submit" class="btn-primary board-submit-btn" id="btn-wish-submit">
+          掛上聖誕樹 ✨
+        </button>
+      </form>
+
+      <div class="wish-list-section">
+        <div class="wish-list-title" id="wish-list-title">樹上閃耀的願望</div>
+        <div class="wish-list" id="wish-list"></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Weekly Artwork Fullscreen Lightbox Modal -->
+  <div id="weekly-lightbox" class="weekly-lightbox" aria-hidden="true" role="dialog" aria-label="每週更新插畫大圖檢視">
+    <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
+    <div class="lightbox-dialog">
+      <button type="button" class="lightbox-close" id="btn-close-lightbox" aria-label="關閉大圖">✕</button>
+      <button type="button" class="lightbox-nav lightbox-prev" id="btn-lightbox-prev" aria-label="上一張">‹</button>
+      <button type="button" class="lightbox-nav lightbox-next" id="btn-lightbox-next" aria-label="下一張">›</button>
+
+      <div class="lightbox-media">
+        <img id="lightbox-img" src="" alt="" />
+      </div>
+      <div class="lightbox-meta">
+        <div class="lightbox-meta-top">
+          <span class="lightbox-week" id="lightbox-week">WEEK 01</span>
+          <span class="lightbox-tag" id="lightbox-tag">橫濱夜景</span>
+        </div>
+        <h3 class="lightbox-title" id="lightbox-title"></h3>
+        <p class="lightbox-caption" id="lightbox-caption"></p>
+        <div class="lightbox-actions">
+          <button type="button" class="btn-primary lightbox-hang-btn" id="btn-lightbox-hang">
+            掛上 3D 牆面畫框 ↑
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
