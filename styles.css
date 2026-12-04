@@ -1288,8 +1288,8 @@ body {
 
 /* Variant quick tabs inside drawer */
 .variant-switcher {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  display: flex;
+  flex-wrap: wrap;
   gap: 6px;
 }
 
@@ -1297,17 +1297,18 @@ body {
   border: 1px solid rgba(170, 146, 73, 0.32);
   background: #FFFDF8;
   color: var(--muted);
-  border-radius: 12px;
-  padding: 7px 6px;
+  border-radius: 999px;
+  padding: 6px 10px;
   font-family: inherit;
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.2s ease;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 5px;
+  white-space: nowrap;
 }
 
 .variant-tab:hover {

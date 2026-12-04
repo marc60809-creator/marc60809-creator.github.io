@@ -1124,4 +1124,310 @@ export const PRODUCTS = [
       },
     },
   },
+  {
+    id: 'plush-purin',
+    type: 'plush',
+    plushVariant: 'purin',
+    englishName: 'POMPOMPURIN PLUSH',
+    price: 320,
+    originalPrice: null,
+    stock: 10,
+    accentColor: '#E8B858',
+    i18n: {
+      zh: {
+        shortName: '布丁狗掛件',
+        variantLabel: '日本限定景品 FuRyu｜款式：布丁狗',
+        title: '日本限定景品 三麗鷗狗狗毛絨掛件（布丁狗）',
+        subtitle: '蓬鬆奶油黃長毛絨 × 經典咖啡貝雷帽 × 緞面蝴蝶結',
+        stockLabel: '現貨 10 隻',
+        badgeText: '日本限定景品',
+        description:
+          '日本 FuRyu 正版授權限定景品！10cm 掌心大小蓬鬆柔軟毛絨布丁狗，頭戴招牌咖啡色貝雷帽，胸前點綴溫暖蜜桃橘緞面蝴蝶結，附同色系彈力掛繩，掛在包包或擺在餐桌／辦公桌都超療癒。',
+        specs: [
+          { label: '品牌授權', value: 'FuRyu · ©2026 SANRIO' },
+          { label: '尺寸', value: '約 10 cm' },
+          { label: '商品編號', value: '22184（布丁狗）' },
+          { label: '特色', value: '蓬鬆長毛絨＋緞面蝴蝶結' },
+        ],
+        features: [
+          '日本限定景品三麗鷗狗狗系列，軟綿蓬鬆手感極佳',
+          '精緻電繡五官與腮紅，搭配絲滑緞面蝴蝶結點綴',
+          '附頂部同色系吊繩，可隨身當包包吊飾或桌面擺飾',
+        ],
+        captions: [
+          '布丁狗毛絨掛件近拍（約 10cm）',
+          'FuRyu 三麗鷗狗狗毛絨掛件全系列三款',
+        ],
+      },
+      en: {
+        shortName: 'Purin Plush',
+        variantLabel: 'Japan Prize FuRyu | Pompompurin',
+        title: 'Japan Exclusive Sanrio Fluffy Puppy Plush Charm (Pompompurin)',
+        subtitle: 'Shaggy Butter-Yellow Plush × Brown Beret × Satin Bow',
+        stockLabel: '10 in stock',
+        badgeText: 'Japan Exclusive',
+        description:
+          'Official FuRyu Japan crane-game exclusive! This 10cm fluffy butter-yellow Pompompurin charm features his signature brown beret, embroidered smile, peach satin neck bow, and matching top hanging cord.',
+        specs: [
+          { label: 'License', value: 'FuRyu · ©2026 SANRIO' },
+          { label: 'Height', value: 'Approx. 10 cm' },
+          { label: 'Item Code', value: '22184 (Pompompurin)' },
+          { label: 'Finish', value: 'Fluffy Shaggy Plush + Bow' },
+        ],
+        features: [
+          'Ultra-soft long-pile fluffy fur with cozy seated pose',
+          'Delicate embroidered face, blush cheeks & glossy peach ribbon',
+          'Includes top cord loop for bags, keys, or desk display',
+        ],
+        captions: [
+          'Pompompurin 10cm plush charm close-up',
+          'FuRyu Sanrio Fluffy Puppy Trio lineup',
+        ],
+      },
+      ja: {
+        shortName: 'プリンぬいぐるみ',
+        variantLabel: '日本限定プライズ FuRyu｜ポムポムプリン',
+        title: '日本限定プライズ サンリオ ふわふわマスコット（ポムポムプリン）',
+        subtitle: 'ふわふわクリームイエロー × 茶色ベレー帽 × サテンリボン',
+        stockLabel: '在庫あり（10点）',
+        badgeText: '日本限定景品',
+        description:
+          'フリュー公式ライセンスの日本限定プライズ！約10cm のふわふわ長毛ボア仕立てポムポムプリン。おなじみのベレー帽とピーチ色のサテンリボン、ストラップ紐付きでバッグにもデスクにもぴったり。',
+        specs: [
+          { label: 'メーカー', value: 'FuRyu · ©2026 SANRIO' },
+          { label: 'サイズ', value: '約 10 cm' },
+          { label: '品番', value: '22184（プリン）' },
+          { label: '仕様', value: 'ふわふわ長毛＋リボン付き' },
+        ],
+        features: [
+          'ずっと触っていたくなるふわふわ長毛マスコット',
+          '丁寧な刺繍のお顔＆光沢感のあるサテンリボン',
+          '吊り紐付きでバッグチャームにもデスク飾りにも◎',
+        ],
+        captions: [
+          'ポムポムプリン 10cm マスコット拡大',
+          'FuRyu サンリオ ふわふわドッグ全3種',
+        ],
+      },
+    },
+    images: ['assets/images/plush-purin.jpg', 'assets/images/plush-trio.jpg'],
+    scenes: {
+      dining: {
+        position: [1.14, 0, 0.34],
+        rotationY: -0.45,
+        cameraPos: [1.56, 0.56, 1.24],
+        cameraTarget: [1.08, 0.16, 0.3],
+      },
+      office: {
+        position: [-0.54, 0, -0.04],
+        rotationY: 0.25,
+        cameraPos: [-0.88, 0.58, 1.05],
+        cameraTarget: [-0.46, 0.16, -0.04],
+      },
+    },
+  },
+  {
+    id: 'plush-cinna',
+    type: 'plush',
+    plushVariant: 'cinna',
+    englishName: 'CINNAMOROLL PLUSH',
+    price: 320,
+    originalPrice: null,
+    stock: 12,
+    accentColor: '#9BC7E8',
+    i18n: {
+      zh: {
+        shortName: '大耳狗掛件',
+        variantLabel: '日本限定景品 FuRyu｜款式：大耳狗',
+        title: '日本限定景品 三麗鷗狗狗毛絨掛件（大耳狗）',
+        subtitle: '雲朵寶寶藍長毛絨 × 招牌展開大長耳 × 湖水藍蝴蝶結',
+        stockLabel: '現貨 12 隻',
+        badgeText: '日本限定景品',
+        description:
+          '日本 FuRyu 正版授權限定景品！穿上軟綿寶寶藍毛絨狗狗裝的大耳狗，兩隻蓬鬆長耳朵可愛展開，搭配淺水藍電繡大眼、粉嫩雙頰與湖水藍緞面蝴蝶結，約 10cm 輕巧好攜帶。',
+        specs: [
+          { label: '品牌授權', value: 'FuRyu · ©2026 SANRIO' },
+          { label: '尺寸', value: '約 10 cm' },
+          { label: '商品編號', value: '22184（大耳狗）' },
+          { label: '特色', value: '蓬鬆長毛絨＋緞面蝴蝶結' },
+        ],
+        features: [
+          '夢幻柔和寶寶藍毛絨質感，大耳朵展開超萌超吸睛',
+          '細緻淺藍電繡眼眸與微笑嘴型，搭配絲滑緞面蝴蝶結',
+          '附同色系掛繩，掛在背包或放在辦公桌鍵盤旁都療癒',
+        ],
+        captions: [
+          '大耳狗毛絨掛件近拍（約 10cm）',
+          'FuRyu 三麗鷗狗狗毛絨掛件全系列三款',
+        ],
+      },
+      en: {
+        shortName: 'Cinna Plush',
+        variantLabel: 'Japan Prize FuRyu | Cinnamoroll',
+        title: 'Japan Exclusive Sanrio Fluffy Puppy Plush Charm (Cinnamoroll)',
+        subtitle: 'Cloud Baby-Blue Plush × Wide Floppy Ears × Mint-Blue Bow',
+        stockLabel: '12 in stock',
+        badgeText: 'Japan Exclusive',
+        description:
+          'Official FuRyu Japan exclusive 10cm Cinnamoroll plush dressed in a fluffy baby-blue shaggy puppy hood with wide outstretched ears, blue embroidered eyes, rosy blush, and a silky mint-blue ribbon bow.',
+        specs: [
+          { label: 'License', value: 'FuRyu · ©2026 SANRIO' },
+          { label: 'Height', value: 'Approx. 10 cm' },
+          { label: 'Item Code', value: '22184 (Cinnamoroll)' },
+          { label: 'Finish', value: 'Fluffy Shaggy Plush + Bow' },
+        ],
+        features: [
+          'Dreamy baby-blue shaggy plush with signature wide ears',
+          'Soft blue embroidered face & glossy mint-blue satin bow',
+          'Includes top cord loop for bags or cozy workspace display',
+        ],
+        captions: [
+          'Cinnamoroll 10cm plush charm close-up',
+          'FuRyu Sanrio Fluffy Puppy Trio lineup',
+        ],
+      },
+      ja: {
+        shortName: 'シナモンぬいぐるみ',
+        variantLabel: '日本限定プライズ FuRyu｜シナモロール',
+        title: '日本限定プライズ サンリオ ふわふわマスコット（シナモロール）',
+        subtitle: 'パステルブルー長毛 × 大きな垂れ耳 × ミントリボン',
+        stockLabel: '在庫あり（12点）',
+        badgeText: '日本限定景品',
+        description:
+          'フリュー公式の日本限定プライズ！ふわふわパステルブルーの着ぐるみ風シナモロール（約10cm）。大きく広がったふわふわ耳と水色刺繍のおめめ、ミントブルーのサテンリボンがキュート。',
+        specs: [
+          { label: 'メーカー', value: 'FuRyu · ©2026 SANRIO' },
+          { label: 'サイズ', value: '約 10 cm' },
+          { label: '品番', value: '22184（シナモン）' },
+          { label: '仕様', value: 'ふわふわ長毛＋リボン付き' },
+        ],
+        features: [
+          '淡いベビーブルーのふわふわ毛並み＆大きなお耳',
+          'やさしいブルー刺繍のお顔と上品なサテンリボン',
+          '同色ストラップ紐付きでいつでも一緒にお出かけ',
+        ],
+        captions: [
+          'シナモロール 10cm マスコット拡大',
+          'FuRyu サンリオ ふわふわドッグ全3種',
+        ],
+      },
+    },
+    images: ['assets/images/plush-cinna.jpg', 'assets/images/plush-trio.jpg'],
+    scenes: {
+      dining: {
+        position: [-1.1, 0, 0.44],
+        rotationY: 0.42,
+        cameraPos: [-1.52, 0.56, 1.3],
+        cameraTarget: [-1.02, 0.16, 0.38],
+      },
+      office: {
+        position: [-0.98, 0, 0.52],
+        rotationY: 0.28,
+        cameraPos: [-1.32, 0.56, 1.44],
+        cameraTarget: [-0.92, 0.16, 0.46],
+      },
+    },
+  },
+  {
+    id: 'plush-pochacco',
+    type: 'plush',
+    plushVariant: 'pochacco',
+    englishName: 'POCHACCO PLUSH',
+    price: 320,
+    originalPrice: null,
+    stock: 10,
+    accentColor: '#7CC797',
+    i18n: {
+      zh: {
+        shortName: '帕洽狗掛件',
+        variantLabel: '日本限定景品 FuRyu｜款式：帕洽狗',
+        title: '日本限定景品 三麗鷗狗狗毛絨掛件（帕洽狗）',
+        subtitle: '清新薄荷綠長毛絨 × 呆萌圓黑鼻 × 薄荷綠緞面蝴蝶結',
+        stockLabel: '現貨 10 隻',
+        badgeText: '日本限定景品',
+        description:
+          '日本 FuRyu 正版授權限定景品！清新治癒的薄荷綠蓬鬆長毛絨帕洽狗，露出雪白軟萌臉蛋與招牌圓滾滾小黑鼻，胸前繫上同色薄荷綠緞面蝴蝶結，約 10cm 擺桌或當吊飾都超可愛。',
+        specs: [
+          { label: '品牌授權', value: 'FuRyu · ©2026 SANRIO' },
+          { label: '尺寸', value: '約 10 cm' },
+          { label: '商品編號', value: '22184（帕洽狗）' },
+          { label: '特色', value: '蓬鬆長毛絨＋緞面蝴蝶結' },
+        ],
+        features: [
+          '少見又超療癒的清新薄荷綠毛絨配色，垂耳呆萌滿分',
+          '精緻電繡雙眼與小黑鼻、淡淡粉頰，附絲滑緞面蝴蝶結',
+          '約 10cm 輕巧尺寸附頂部掛繩，送禮自用都百搭',
+        ],
+        captions: [
+          '帕洽狗毛絨掛件近拍（約 10cm）',
+          'FuRyu 三麗鷗狗狗毛絨掛件全系列三款',
+        ],
+      },
+      en: {
+        shortName: 'Pochacco Plush',
+        variantLabel: 'Japan Prize FuRyu | Pochacco',
+        title: 'Japan Exclusive Sanrio Fluffy Puppy Plush Charm (Pochacco)',
+        subtitle: 'Fresh Mint-Green Plush × Cute Button Nose × Mint Bow',
+        stockLabel: '10 in stock',
+        badgeText: 'Japan Exclusive',
+        description:
+          'Official FuRyu Japan exclusive 10cm Pochacco charm in refreshing pastel mint-green shaggy plush with drooping puppy ears, bright white embroidered face, button nose, and a matching mint satin neck bow.',
+        specs: [
+          { label: 'License', value: 'FuRyu · ©2026 SANRIO' },
+          { label: 'Height', value: 'Approx. 10 cm' },
+          { label: 'Item Code', value: '22184 (Pochacco)' },
+          { label: 'Finish', value: 'Fluffy Shaggy Plush + Bow' },
+        ],
+        features: [
+          'Soothing pastel mint-green shaggy plush with floppy ears',
+          'Crisp embroidered eyes, button nose & silky mint ribbon bow',
+          'Compact 10cm size with top hanging cord for bags or desks',
+        ],
+        captions: [
+          'Pochacco 10cm plush charm close-up',
+          'FuRyu Sanrio Fluffy Puppy Trio lineup',
+        ],
+      },
+      ja: {
+        shortName: 'ポチャッコぬいぐるみ',
+        variantLabel: '日本限定プライズ FuRyu｜ポチャッコ',
+        title: '日本限定プライズ サンリオ ふわふわマスコット（ポチャッコ）',
+        subtitle: '爽やかミントグリーン長毛 × つぶらな瞳 × サテンリボン',
+        stockLabel: '在庫あり（10点）',
+        badgeText: '日本限定景品',
+        description:
+          'フリュー公式の日本限定プライズ！爽やかなパステルミントグリーンのふわふわポチャッコ（約10cm）。真っ白なお顔につぶらな瞳と丸いお鼻、ミント色のサテンリボンが魅力的。',
+        specs: [
+          { label: 'メーカー', value: 'FuRyu · ©2026 SANRIO' },
+          { label: 'サイズ', value: '約 10 cm' },
+          { label: '品番', value: '22184（ポチャッコ）' },
+          { label: '仕様', value: 'ふわふわ長毛＋リボン付き' },
+        ],
+        features: [
+          '癒やされるパステルミントのふわふわ長毛ボア素材',
+          '愛らしい刺繍のお顔＆上品なミントグリーンリボン',
+          '約10cm の手のひらサイズでバッグやデスクにぴったり',
+        ],
+        captions: [
+          'ポチャッコ 10cm マスコット拡大',
+          'FuRyu サンリオ ふわふわドッグ全3種',
+        ],
+      },
+    },
+    images: ['assets/images/plush-pochacco.jpg', 'assets/images/plush-trio.jpg'],
+    scenes: {
+      dining: {
+        position: [1.38, 0, 0.14],
+        rotationY: -0.62,
+        cameraPos: [1.76, 0.56, 1.06],
+        cameraTarget: [1.32, 0.16, 0.12],
+      },
+      office: {
+        position: [1.28, 0, 0.36],
+        rotationY: -0.5,
+        cameraPos: [1.66, 0.56, 1.24],
+        cameraTarget: [1.22, 0.16, 0.32],
+      },
+    },
+  },
 ];

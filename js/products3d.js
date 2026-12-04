@@ -5,6 +5,8 @@ import {
   createCupBaseTexture,
   createCharacterFaceTexture,
   createGiftBoxTextures,
+  createPlushFurTexture,
+  createPlushFaceTexture,
 } from './textures.js';
 import { PRODUCTS } from './data.js';
 
@@ -333,17 +335,200 @@ function buildGiftBoxBundle() {
 }
 
 /**
- * Places all 4 interactive store products onto the active surface (dining table / office desk).
+ * Sculpts a 10cm Japan-exclusive FuRyu Fluffy Sanrio Puppy Plush Charm
+ * (Pompompurin / Cinnamoroll / Pochacco) with shaggy fleece texture, satin bow & hanging cord!
+ */
+function buildSanrioPlush(variant) {
+  const palette = {
+    purin: {
+      furBase: '#F7E39D',
+      furLight: '#FFF5CA',
+      furShadow: '#DEC16B',
+      bow: '#F0AE68',
+      cord: '#EEA773',
+    },
+    cinna: {
+      furBase: '#CDE3F3',
+      furLight: '#EDF6FD',
+      furShadow: '#A2C2DC',
+      bow: '#9BD4DB',
+      cord: '#8BC0E4',
+    },
+    pochacco: {
+      furBase: '#CBEAD5',
+      furLight: '#E9FAF0',
+      furShadow: '#9ACBA9',
+      bow: '#79CC96',
+      cord: '#8EDB9E',
+    },
+  }[variant];
+
+  const plushRoot = new THREE.Group();
+  const liftGroup = new THREE.Group();
+  liftGroup.position.y = 0.0;
+  plushRoot.add(liftGroup);
+
+  const furMat = new THREE.MeshStandardMaterial({
+    map: createPlushFurTexture(palette.furBase, palette.furLight, palette.furShadow),
+    roughness: 0.96,
+    metalness: 0.0,
+  });
+
+  const satinBowMat = new THREE.MeshStandardMaterial({
+    color: palette.bow,
+    roughness: 0.28,
+    metalness: 0.08,
+  });
+
+  const cordMat = new THREE.MeshStandardMaterial({
+    color: palette.cord,
+    roughness: 0.55,
+  });
+
+  // 1. Seated chubby fluffy torso + stubby seated legs & arms
+  const body = new THREE.Mesh(new THREE.SphereGeometry(0.068, 28, 22), furMat);
+  body.scale.set(1.08, 0.94, 0.95);
+  body.position.set(0, 0.064, 0);
+  body.castShadow = true;
+  body.receiveShadow = true;
+  liftGroup.add(body);
+
+  // Two seated chubby plush feet sticking slightly forward
+  for (const sx of [-1, 1]) {
+    const foot = new THREE.Mesh(new THREE.SphereGeometry(0.028, 18, 16), furMat);
+    foot.scale.set(0.95, 0.85, 1.15);
+    foot.position.set(sx * 0.044, 0.024, 0.048);
+    foot.castShadow = true;
+    liftGroup.add(foot);
+
+    // Little seated side arm
+    const arm = new THREE.Mesh(new THREE.SphereGeometry(0.022, 16, 14), furMat);
+    arm.scale.set(0.85, 1.12, 0.9);
+    arm.position.set(sx * 0.066, 0.08, 0.024);
+    arm.rotation.z = sx * 0.32;
+    arm.castShadow = true;
+    liftGroup.add(arm);
+  }
+
+  // 2. Fluffy shaggy plush hood head + smooth embroidered face panel
+  const head = new THREE.Mesh(new THREE.SphereGeometry(0.075, 30, 24), furMat);
+  head.scale.set(1.12, 0.96, 0.96);
+  head.position.set(0, 0.156, 0);
+  head.castShadow = true;
+  head.receiveShadow = true;
+  liftGroup.add(head);
+
+  const faceMat = new THREE.MeshStandardMaterial({
+    map: createPlushFaceTexture(variant),
+    roughness: 0.68,
+    metalness: 0.0,
+  });
+  const facePanel = new THREE.Mesh(new THREE.SphereGeometry(0.062, 32, 24), faceMat);
+  // Note: rotation.y = -PI/2 maps local X -> parent +Z (depth) and local Z -> parent -X (width)
+  facePanel.scale.set(0.42, 0.86, 1.12);
+  facePanel.position.set(0, 0.154, 0.056);
+  facePanel.rotation.y = -Math.PI / 2; // u=0.5 faces exact +Z!
+  liftGroup.add(facePanel);
+
+  // 3. Character-specific floppy fluffy ears & Pompompurin's brown beret!
+  if (variant === 'purin') {
+    // Classic dark-brown velvet beret + stem nub on top
+    const beretMat = new THREE.MeshStandardMaterial({ color: '#6E3B20', roughness: 0.82 });
+    const beret = new THREE.Mesh(new THREE.SphereGeometry(0.04, 22, 16), beretMat);
+    beret.scale.set(1.16, 0.48, 1.05);
+    beret.position.set(0, 0.232, 0.004);
+    beret.castShadow = true;
+    const stem = new THREE.Mesh(new THREE.SphereGeometry(0.011, 12, 10), beretMat);
+    stem.position.set(0, 0.252, 0.004);
+    liftGroup.add(beret, stem);
+
+    for (const sx of [-1, 1]) {
+      const ear = new THREE.Mesh(new THREE.CapsuleGeometry(0.023, 0.056, 8, 14), furMat);
+      ear.scale.set(1.0, 1.0, 0.72);
+      ear.position.set(sx * 0.088, 0.145, 0.002);
+      ear.rotation.z = sx * 0.24;
+      ear.castShadow = true;
+      liftGroup.add(ear);
+    }
+  } else if (variant === 'cinna') {
+    // Wide outstretched fluffy baby-blue Cinnamoroll ears!
+    for (const sx of [-1, 1]) {
+      const ear = new THREE.Mesh(new THREE.CapsuleGeometry(0.025, 0.086, 10, 16), furMat);
+      ear.scale.set(1.0, 1.0, 0.72);
+      ear.position.set(sx * 0.118, 0.146, -0.004);
+      ear.rotation.z = sx * 1.04;
+      ear.castShadow = true;
+      liftGroup.add(ear);
+    }
+  } else {
+    // Pochacco fluffy drooping mint-green puppy ears
+    for (const sx of [-1, 1]) {
+      const ear = new THREE.Mesh(new THREE.CapsuleGeometry(0.024, 0.06, 8, 14), furMat);
+      ear.scale.set(1.0, 1.0, 0.74);
+      ear.position.set(sx * 0.092, 0.142, 0.002);
+      ear.rotation.z = sx * 0.44;
+      ear.castShadow = true;
+      liftGroup.add(ear);
+    }
+  }
+
+  // 4. Glossy Satin Ribbon Bow at neck
+  const bowGroup = new THREE.Group();
+  bowGroup.position.set(0, 0.098, 0.066);
+  const knot = new THREE.Mesh(new THREE.SphereGeometry(0.014, 14, 12), satinBowMat);
+  bowGroup.add(knot);
+  for (const sx of [-1, 1]) {
+    const loop = new THREE.Mesh(new THREE.SphereGeometry(0.022, 16, 12), satinBowMat);
+    loop.scale.set(1.25, 0.72, 0.45);
+    loop.position.set(sx * 0.024, 0.002, 0);
+    loop.rotation.z = sx * 0.22;
+    bowGroup.add(loop);
+
+    const tail = new THREE.Mesh(new THREE.BoxGeometry(0.014, 0.036, 0.004), satinBowMat);
+    tail.position.set(sx * 0.015, -0.022, -0.002);
+    tail.rotation.z = sx * 0.32;
+    bowGroup.add(tail);
+  }
+  liftGroup.add(bowGroup);
+
+  // 5. Delicate Top Hanging Elastic Cord Loop
+  const cordTopY = variant === 'purin' ? 0.345 : 0.335;
+  const cordBaseY = variant === 'purin' ? 0.248 : 0.224;
+  const cordCurve = new THREE.CatmullRomCurve3([
+    new THREE.Vector3(-0.006, cordBaseY, 0),
+    new THREE.Vector3(-0.012, cordTopY - 0.01, 0),
+    new THREE.Vector3(0.0, cordTopY, 0),
+    new THREE.Vector3(0.012, cordTopY - 0.01, 0),
+    new THREE.Vector3(0.006, cordBaseY, 0),
+  ]);
+  const cordMesh = new THREE.Mesh(
+    new THREE.TubeGeometry(cordCurve, 20, 0.0032, 8, false),
+    cordMat
+  );
+  liftGroup.add(cordMesh);
+
+  const halo = createSelectionHalo(0.115);
+  plushRoot.add(halo);
+
+  return { root: plushRoot, liftGroup, halo };
+}
+
+/**
+ * Places all interactive store products onto the active surface (dining table / office desk).
  * Returns an array of product controller entries for raycasting & animations.
  */
 export function buildStoreProducts(scene, initialSceneId = 'dining') {
   const entries = [];
 
   for (const product of PRODUCTS) {
-    const built =
-      product.id === 'bundle'
-        ? buildGiftBoxBundle()
-        : buildChiikawaCup(product.id);
+    let built;
+    if (product.id === 'bundle') {
+      built = buildGiftBoxBundle();
+    } else if (product.type === 'plush') {
+      built = buildSanrioPlush(product.plushVariant);
+    } else {
+      built = buildChiikawaCup(product.id);
+    }
 
     const placement = product.scenes[initialSceneId];
     built.root.position.set(...placement.position);

@@ -983,3 +983,148 @@ export function createGiftBoxTextures(variant) {
 
   return { frontTex, sideTex, topTex };
 }
+
+/**
+ * Soft fluffy shaggy plush fleece texture for the 10cm FuRyu Sanrio Puppy charms.
+ */
+export function createPlushFurTexture(baseHex, lightHex, shadowHex) {
+  const canvas = createCanvas(512, 512);
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = baseHex;
+  ctx.fillRect(0, 0, 512, 512);
+
+  let seed = 9001;
+  const rand = () => {
+    seed = (seed * 16807) % 2147483647;
+    return (seed - 1) / 2147483646;
+  };
+
+  for (let i = 0; i < 2600; i++) {
+    const x = rand() * 512;
+    const y = rand() * 512;
+    const len = 8 + rand() * 14;
+    const ang = (rand() - 0.5) * 1.1 + Math.PI * 0.5;
+    ctx.strokeStyle = i % 3 === 0 ? lightHex : shadowHex;
+    ctx.globalAlpha = 0.14 + rand() * 0.2;
+    ctx.lineWidth = 1.6 + rand() * 2.4;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+    ctx.quadraticCurveTo(
+      x + Math.cos(ang + 0.4) * len * 0.5,
+      y + Math.sin(ang + 0.4) * len * 0.5,
+      x + Math.cos(ang) * len,
+      y + Math.sin(ang) * len
+    );
+    ctx.stroke();
+  }
+  ctx.globalAlpha = 1;
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.RepeatWrapping;
+  tex.anisotropy = 4;
+  return tex;
+}
+
+/**
+ * Embroidered smooth face cushion texture for Pompompurin / Cinnamoroll / Pochacco plushies.
+ */
+export function createPlushFaceTexture(variant) {
+  const canvas = createCanvas(512, 512);
+  const ctx = canvas.getContext('2d');
+
+  const bgMap = {
+    purin: '#FFF4CE',
+    cinna: '#FCFDFE',
+    pochacco: '#FFFDF9',
+  };
+  ctx.fillStyle = bgMap[variant] || '#FFFDF9';
+  ctx.fillRect(0, 0, 512, 512);
+
+  const cx = 256;
+  const cy = 262;
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+
+  for (const dx of [-66, 66]) {
+    const grad = ctx.createRadialGradient(cx + dx, cy + 16, 4, cx + dx, cy + 16, 28);
+    grad.addColorStop(0, 'rgba(245, 152, 168, 0.72)');
+    grad.addColorStop(1, 'rgba(245, 152, 168, 0)');
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.arc(cx + dx, cy + 16, 28, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  if (variant === 'purin') {
+    const brown = '#5C341D';
+    ctx.fillStyle = brown;
+    ctx.strokeStyle = brown;
+    for (const dx of [-46, 46]) {
+      ctx.beginPath();
+      ctx.arc(cx + dx, cy - 8, 7.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#FFF';
+      ctx.beginPath();
+      ctx.arc(cx + dx - 2, cy - 10, 2.2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = brown;
+    }
+    ctx.beginPath();
+    ctx.ellipse(cx, cy + 2, 8.5, 6, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.lineWidth = 5;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy + 7);
+    ctx.lineTo(cx, cy + 16);
+    ctx.moveTo(cx - 20, cy + 16);
+    ctx.quadraticCurveTo(cx - 10, cy + 28, cx, cy + 16);
+    ctx.quadraticCurveTo(cx + 10, cy + 28, cx + 20, cy + 16);
+    ctx.stroke();
+  } else if (variant === 'cinna') {
+    const blue = '#7BA8CE';
+    ctx.fillStyle = '#9BC6E8';
+    ctx.strokeStyle = blue;
+    for (const dx of [-52, 52]) {
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.ellipse(cx + dx, cy - 2, 11, 15, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#FFFFFF';
+      ctx.beginPath();
+      ctx.arc(cx + dx - 3, cy - 7, 3.8, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#9BC6E8';
+    }
+    ctx.lineWidth = 4.6;
+    ctx.beginPath();
+    ctx.moveTo(cx - 19, cy + 16);
+    ctx.quadraticCurveTo(cx - 9.5, cy + 25, cx, cy + 17);
+    ctx.quadraticCurveTo(cx + 9.5, cy + 25, cx + 19, cy + 16);
+    ctx.stroke();
+  } else {
+    const ink = '#322824';
+    ctx.fillStyle = ink;
+    for (const dx of [-46, 46]) {
+      ctx.beginPath();
+      ctx.ellipse(cx + dx, cy - 4, 8, 12, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#FFFFFF';
+      ctx.beginPath();
+      ctx.arc(cx + dx - 2.2, cy - 8, 2.8, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = ink;
+    }
+    ctx.beginPath();
+    ctx.ellipse(cx, cy + 12, 11, 7.5, 0, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 8;
+  return tex;
+}
