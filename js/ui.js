@@ -800,6 +800,7 @@ export function createUIController({
     drawerTitle.textContent = loc.title;
     drawerSubtitle.textContent = loc.subtitle;
     drawerPrice.textContent = `NT$${product.price.toLocaleString()}`;
+    btnBuyNow.href = product.storeUrl || STORE_INFO.storeUrl;
 
     if (product.originalPrice) {
       const saved = (product.originalPrice - product.price).toLocaleString();

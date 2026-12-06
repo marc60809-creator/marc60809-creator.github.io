@@ -1128,3 +1128,138 @@ export function createPlushFaceTexture(variant) {
   tex.anisotropy = 8;
   return tex;
 }
+
+
+/**
+ * Generates a dreamy pastel tie-dye rainbow shaggy fleece texture for the
+ * Japan Sanrio Winter Rainbow Mini Vanity Pouches (17205-8).
+ */
+export function createRainbowFleeceTexture(variant = 'kitty') {
+  const palettes = {
+    kitty: ['#FCE6EE', '#F9CDE0', '#D9F1F2', '#FCF3D3', '#E8D9F6'],
+    melody: ['#FFFDF6', '#FCEBF2', '#F8D4E6', '#E4F1FA', '#FFF8E8'],
+    kuromi: ['#F0DDF9', '#F8D4EB', '#DACDF8', '#D8ECF8', '#F9E6F4'],
+    cinna: ['#FFFDF4', '#EDF7FC', '#D6ECFA', '#FCE8EE', '#FFF9E6'],
+  };
+  const cols = palettes[variant] || palettes.kitty;
+
+  const canvas = document.createElement('canvas');
+  canvas.width = 512;
+  canvas.height = 512;
+  const ctx = canvas.getContext('2d');
+
+  // Base pastel diagonal rainbow cloud gradient
+  const grad = ctx.createLinearGradient(0, 0, 512, 512);
+  grad.addColorStop(0.0, cols[0]);
+  grad.addColorStop(0.28, cols[1]);
+  grad.addColorStop(0.55, cols[2]);
+  grad.addColorStop(0.8, cols[3]);
+  grad.addColorStop(1.0, cols[4]);
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, 512, 512);
+
+  // Soft tie-dye pastel cloud blobs
+  const blobs = [
+    [110, 120, 165, cols[1]],
+    [390, 140, 175, cols[2]],
+    [260, 290, 180, cols[0]],
+    [120, 410, 155, cols[4]],
+    [410, 390, 165, cols[3]],
+  ];
+  for (const [bx, by, br, col] of blobs) {
+    const rg = ctx.createRadialGradient(bx, by, 10, bx, by, br);
+    rg.addColorStop(0, col);
+    rg.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = rg;
+    ctx.fillRect(bx - br, by - br, br * 2, br * 2);
+  }
+
+  // Shaggy winter fleece brush strokes for tactile fluffiness
+  ctx.lineCap = 'round';
+  for (let i = 0; i < 3400; i++) {
+    const x = (i * 197.3) % 512;
+    const y = (i * 311.7) % 512;
+    const len = 6 + (i % 9);
+    const angle = (Math.sin(x * 0.03 + y * 0.02) * 0.65) + Math.PI / 2;
+    ctx.strokeStyle =
+      i % 3 === 0
+        ? 'rgba(255, 255, 255, 0.42)'
+        : i % 3 === 1
+          ? 'rgba(190, 168, 185, 0.14)'
+          : 'rgba(255, 248, 236, 0.28)';
+    ctx.lineWidth = 1.1 + (i % 2) * 0.6;
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+    ctx.lineTo(x + Math.cos(angle) * len, y + Math.sin(angle) * len);
+    ctx.stroke();
+  }
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.RepeatWrapping;
+  return tex;
+}
+
+/**
+ * Generates the front embroidered face texture of each Sanrio Winter Rainbow Plush Pouch
+ * by softly feather-blending the official product embroidery photo onto matching pastel fleece.
+ */
+export function createPouchFrontTexture(variant = 'kitty') {
+  const srcMap = {
+    kitty: 'assets/images/pouch-kitty.jpg',
+    melody: 'assets/images/pouch-melody.jpg',
+    kuromi: 'assets/images/pouch-kuromi.jpg',
+    cinna: 'assets/images/pouch-cinna.jpg',
+  };
+
+  const canvas = document.createElement('canvas');
+  canvas.width = 512;
+  canvas.height = 384;
+  const ctx = canvas.getContext('2d');
+
+  // Transparent background so the embroidered character blends seamlessly onto the curved 3D plush body!
+  ctx.clearRect(0, 0, 512, 384);
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 8;
+
+  const img = new Image();
+  img.crossOrigin = 'anonymous';
+  img.onload = () => {
+    // Crop the embroidered Sanrio character cleanly (above the pink label pill & below the zipper)
+    const sx = img.width * 0.14;
+    const sy = img.height * 0.43;
+    const sw = img.width * 0.72;
+    const sh = img.height * 0.42;
+
+    const patchCanvas = document.createElement('canvas');
+    patchCanvas.width = 512;
+    patchCanvas.height = 384;
+    const pCtx = patchCanvas.getContext('2d');
+    pCtx.drawImage(img, sx, sy, sw, sh, 16, 12, 480, 360);
+
+    // Smooth elliptical feather mask so zero rectangular borders ever appear on the 3D pouch
+    pCtx.globalCompositeOperation = 'destination-in';
+    pCtx.save();
+    pCtx.translate(256, 192);
+    pCtx.scale(1.22, 0.92);
+    const maskGrad = pCtx.createRadialGradient(0, 0, 105, 0, 0, 192);
+    maskGrad.addColorStop(0, 'rgba(0,0,0,1)');
+    maskGrad.addColorStop(0.72, 'rgba(0,0,0,0.96)');
+    maskGrad.addColorStop(1, 'rgba(0,0,0,0)');
+    pCtx.fillStyle = maskGrad;
+    pCtx.beginPath();
+    pCtx.arc(0, 0, 196, 0, Math.PI * 2);
+    pCtx.fill();
+    pCtx.restore();
+
+    ctx.clearRect(0, 0, 512, 384);
+    ctx.drawImage(patchCanvas, 0, 0);
+    tex.needsUpdate = true;
+  };
+  img.src = srcMap[variant] || srcMap.kitty;
+
+  return tex;
+}

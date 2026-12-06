@@ -7,6 +7,8 @@ import {
   createGiftBoxTextures,
   createPlushFurTexture,
   createPlushFaceTexture,
+  createRainbowFleeceTexture,
+  createPouchFrontTexture,
 } from './textures.js';
 import { PRODUCTS } from './data.js';
 
@@ -514,6 +516,129 @@ function buildSanrioPlush(variant) {
 }
 
 /**
+ * Sculpts a Palm-Sized Japan Sanrio Winter Rainbow Fluffy Mini Vanity Pouch
+ * (10.5 x 8 x 8.5 cm, Model 17205-8) with pastel rainbow shaggy fleece,
+ * embroidered bear-hoodie character front, color-matched zipper track,
+ * and signature glossy metallic heart-shaped carabiner on top!
+ */
+function buildRainbowPouch(variant) {
+  const palette = {
+    kitty: { zipper: '#EE4D45', carabiner: '#D93B34' },
+    melody: { zipper: '#F482B9', carabiner: '#DF5D9D' },
+    kuromi: { zipper: '#B37CE0', carabiner: '#9A57D1' },
+    cinna: { zipper: '#5DB2F2', carabiner: '#3B97E0' },
+  }[variant] || { zipper: '#EE4D45', carabiner: '#D93B34' };
+
+  const pouchRoot = new THREE.Group();
+  const liftGroup = new THREE.Group();
+  liftGroup.position.y = 0.004;
+  pouchRoot.add(liftGroup);
+
+  const fleeceTex = createRainbowFleeceTexture(variant);
+  const fleeceMat = new THREE.MeshStandardMaterial({
+    map: fleeceTex,
+    roughness: 0.94,
+    metalness: 0.0,
+  });
+
+  // 1. Puffy Rounded Rectangular Lower Vanity Body (10.5cm W x 8.5cm D proportion)
+  const bodyMesh = new THREE.Mesh(
+    new RoundedBoxGeometry(0.198, 0.114, 0.156, 5, 0.036),
+    fleeceMat
+  );
+  bodyMesh.position.y = 0.058;
+  bodyMesh.castShadow = true;
+  bodyMesh.receiveShadow = true;
+  liftGroup.add(bodyMesh);
+
+  // Seamless feathered embroidered character emblem flush on the rounded front face
+  const frontTex = createPouchFrontTexture(variant);
+  const frontMat = new THREE.MeshStandardMaterial({
+    map: frontTex,
+    transparent: true,
+    roughness: 0.9,
+    metalness: 0.0,
+    polygonOffset: true,
+    polygonOffsetFactor: -1,
+  });
+  const frontPatch = new THREE.Mesh(new THREE.PlaneGeometry(0.13, 0.082), frontMat);
+  frontPatch.position.set(0, 0.056, 0.0792);
+  liftGroup.add(frontPatch);
+
+  // 2. Color-Matched Zipper Track & Metallic Puller wrapping around the upper rim
+  const zipperMat = new THREE.MeshStandardMaterial({
+    color: palette.zipper,
+    roughness: 0.56,
+    metalness: 0.05,
+  });
+  const zipperBand = new THREE.Mesh(
+    new RoundedBoxGeometry(0.194, 0.018, 0.152, 4, 0.008),
+    zipperMat
+  );
+  zipperBand.position.y = 0.116;
+  zipperBand.castShadow = true;
+  liftGroup.add(zipperBand);
+
+  // Tiny metallic zipper pull tab on the right side
+  const pullTab = new THREE.Mesh(
+    new RoundedBoxGeometry(0.01, 0.022, 0.005, 2, 0.002),
+    new THREE.MeshStandardMaterial({ color: '#EAEFF4', roughness: 0.22, metalness: 0.88 })
+  );
+  pullTab.position.set(0.099, 0.106, 0.024);
+  pullTab.rotation.z = 0.18;
+  liftGroup.add(pullTab);
+
+  // 3. Puffy Fluffy Dome Lid on top of zipper
+  const lidMesh = new THREE.Mesh(
+    new RoundedBoxGeometry(0.186, 0.044, 0.144, 5, 0.021),
+    fleeceMat
+  );
+  lidMesh.position.y = 0.141;
+  lidMesh.castShadow = true;
+  lidMesh.receiveShadow = true;
+  liftGroup.add(lidMesh);
+
+  // 4. Glossy Anodized Metallic Heart-Shaped Carabiner (カラビナ付き!) standing on top of lid
+  const heartPts = [
+    new THREE.Vector3(0.0, 0.0, 0),
+    new THREE.Vector3(-0.026, 0.014, 0),
+    new THREE.Vector3(-0.032, 0.036, 0),
+    new THREE.Vector3(-0.017, 0.047, 0),
+    new THREE.Vector3(0.0, 0.035, 0),
+    new THREE.Vector3(0.017, 0.047, 0),
+    new THREE.Vector3(0.032, 0.036, 0),
+    new THREE.Vector3(0.026, 0.014, 0),
+  ];
+  const heartCurve = new THREE.CatmullRomCurve3(heartPts, true);
+  const carabinerMat = new THREE.MeshStandardMaterial({
+    color: palette.carabiner,
+    roughness: 0.2,
+    metalness: 0.84,
+  });
+  const carabinerMesh = new THREE.Mesh(
+    new THREE.TubeGeometry(heartCurve, 36, 0.0044, 10, true),
+    carabinerMat
+  );
+  carabinerMesh.position.set(0, 0.156, 0);
+  carabinerMesh.castShadow = true;
+  liftGroup.add(carabinerMesh);
+
+  // Tiny silver spring gate on left lower curve of heart carabiner
+  const gateBar = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.0038, 0.0038, 0.018, 8),
+    new THREE.MeshStandardMaterial({ color: '#E2E7EC', roughness: 0.22, metalness: 0.9 })
+  );
+  gateBar.position.set(-0.019, 0.166, 0);
+  gateBar.rotation.z = 0.95;
+  liftGroup.add(gateBar);
+
+  const halo = createSelectionHalo(0.128);
+  pouchRoot.add(halo);
+
+  return { root: pouchRoot, liftGroup, halo };
+}
+
+/**
  * Places all interactive store products onto the active surface (dining table / office desk).
  * Returns an array of product controller entries for raycasting & animations.
  */
@@ -526,6 +651,8 @@ export function buildStoreProducts(scene, initialSceneId = 'dining') {
       built = buildGiftBoxBundle();
     } else if (product.type === 'plush') {
       built = buildSanrioPlush(product.plushVariant);
+    } else if (product.type === 'pouch') {
+      built = buildRainbowPouch(product.pouchVariant);
     } else {
       built = buildChiikawaCup(product.id);
     }
