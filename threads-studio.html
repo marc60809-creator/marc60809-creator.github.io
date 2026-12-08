@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>布丁狗與馬克｜Threads 20:00 免 API 排程小幫手（@1130marc）</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --gold: #AA9249;
+      --gold-dark: #8C7634;
+      --cream: #FAF6F0;
+      --ink: #2F2A24;
+      --muted: #6F655A;
+      --ok: #3B8256;
+      --border: rgba(170, 146, 73, 0.34);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      line-height: 1.6;
+      padding: 28px 18px 72px;
+    }
+    .wrap {
+      max-width: 1020px;
+      margin: 0 auto;
+    }
+    .hero {
+      background: #FFFFFF;
+      border: 1.8px solid var(--border);
+      border-radius: 26px;
+      padding: 26px 26px 22px;
+      margin-bottom: 22px;
+      box-shadow: 0 14px 36px rgba(132, 108, 42, 0.08);
+    }
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .brand-avatar {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--gold);
+    }
+    .kicker {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--gold);
+    }
+    h1 {
+      font-size: clamp(20px, 3vw, 26px);
+      line-height: 1.3;
+    }
+    .progress-pill {
+      background: #FFF9E6;
+      border: 1.5px solid rgba(170, 146, 73, 0.45);
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--gold-dark);
+    }
+    .howto-box {
+      background: #FAF6EE;
+      border: 1px dashed rgba(170, 146, 73, 0.45);
+      border-radius: 18px;
+      padding: 14px 18px;
+      font-size: 13.5px;
+      color: var(--ink);
+    }
+    .howto-box strong {
+      color: var(--gold-dark);
+    }
+    .howto-steps {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .howto-step {
+      background: #FFFFFF;
+      border-radius: 14px;
+      padding: 10px 12px;
+      border: 1px solid rgba(170, 146, 73, 0.24);
+      font-size: 12.8px;
+    }
+    .howto-step b {
+      display: block;
+      color: var(--gold-dark);
+      margin-bottom: 3px;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .pill-btn {
+      border: 1.4px solid var(--border);
+      background: #FFFFFF;
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 7px 15px;
+      font-size: 13px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .pill-btn.is-active {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #FFFFFF;
+    }
+    .back-link {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--gold-dark);
+      text-decoration: none;
+    }
+    .grid {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .card {
+      background: #FFFFFF;
+      border: 1.6px solid var(--border);
+      border-radius: 24px;
+      padding: 20px;
+      display: grid;
+      grid-template-columns: 230px minmax(0, 1fr);
+      gap: 20px;
+      box-shadow: 0 10px 28px rgba(132, 108, 42, 0.07);
+      transition: opacity 0.2s ease, border-color 0.2s ease;
+    }
+    .card.is-done {
+      border-color: rgba(59, 130, 86, 0.5);
+      background: #FAFDFB;
+    }
+    .media-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .thumb-wrap {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1.5px solid rgba(170, 146, 73, 0.3);
+      background: #FAF5EB;
+      aspect-ratio: 4 / 3;
+    }
+    .thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+    .date-badge {
+      background: var(--gold);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+    .theme-badge {
+      background: #F7EFE0;
+      color: var(--gold-dark);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+    .done-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1.4px solid var(--border);
+      background: #FFFDF8;
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 5px 13px;
+      font-size: 12.5px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .card.is-done .done-toggle {
+      background: var(--ok);
+      border-color: var(--ok);
+      color: #FFFFFF;
+    }
+    .post-text {
+      width: 100%;
+      background: #FFFDF9;
+      border: 1.2px solid rgba(170, 146, 73, 0.3);
+      border-radius: 16px;
+      padding: 13px 15px;
+      font-size: 13.8px;
+      line-height: 1.65;
+      color: var(--ink);
+      white-space: pre-wrap;
+      margin-bottom: 10px;
+    }
+    .reply-box {
+      background: #FFF9E6;
+      border: 1.2px solid rgba(212, 166, 69, 0.36);
+      border-radius: 14px;
+      padding: 10px 13px;
+      font-size: 12.8px;
+      margin-bottom: 12px;
+    }
+    .reply-box strong {
+      display: block;
+      font-size: 11.5px;
+      color: var(--gold-dark);
+      margin-bottom: 2px;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      border-radius: 999px;
+      padding: 9px 15px;
+      font-size: 12.8px;
+      font-weight: 700;
+      font-family: inherit;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.16s ease, background 0.2s ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary {
+      background: var(--gold);
+      border: 1.5px solid var(--gold);
+      color: #FFFFFF;
+    }
+    .btn-primary:hover { background: var(--gold-dark); }
+    .btn-outline {
+      background: #FFFFFF;
+      border: 1.5px solid rgba(170, 146, 73, 0.5);
+      color: var(--gold-dark);
+    }
+    .btn-outline:hover { background: #FAF3E3; }
+    .btn-full { width: 100%; }
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--ink);
+      color: #FFFFFF;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.24s ease;
+      z-index: 999;
+    }
+    .toast.is-show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+    @media (max-width: 780px) {
+      .howto-steps { grid-template-columns: 1fr; }
+      .card { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <div class="hero-top">
+        <div class="brand-row">
+          <img src="assets/weekly/mark-purin-avatar.jpg" alt="Marc & Pompompurin" class="brand-avatar" />
+          <div>
+            <div class="kicker">MARC &amp; POMPOMPURIN · @1130marc 專屬工作台</div>
+            <h1>Threads 每晚 20:00 免 API 排程小幫手</h1>
+          </div>
+        </div>
+        <div class="progress-pill" id="progress-pill">已排程 0 / 14 篇</div>
+      </div>
+
+      <div class="howto-box">
+        <strong>✨ 2 分鐘排好一週 20:00 貼文（免開發者簡訊、睡覺時由 Threads 官方準時發佈）：</strong>
+        <div class="howto-steps">
+          <div class="howto-step">
+            <b>① 下載配圖 ＋ 開啟貼文</b>
+            先點「下載配圖 ⬇」，再點「帶入文案開 Threads ↗」（文案會自動幫你填好！）。
+          </div>
+          <div class="howto-step">
+            <b>② 加上插畫 → 點 ⋯ 排程</b>
+            在 Threads 發文視窗附上剛剛那張圖，點左上／右上角 <b>⋯ → 排程（Schedule）</b>，選對應日期與 <b>20:00</b>。
+          </div>
+          <div class="howto-step">
+            <b>③ 勾選「已排程」打勾紀錄</b>
+            排完按一下卡片右上角打勾 ✓；之後每週打開這個網址，5 分鐘就能排好下禮拜全部 20:00 貼文！
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="toolbar">
+      <div class="filter-pills">
+        <button type="button" class="pill-btn is-active" data-filter="week1">本週前 7 天（推薦一次排完）</button>
+        <button type="button" class="pill-btn" data-filter="all">查看全部 14 天</button>
+        <button type="button" class="pill-btn" data-filter="todo">只看尚未排程</button>
+      </div>
+      <a href="./" class="back-link">← 回到布丁狗與馬克 3D 首頁</a>
+    </div>
+
+    <div class="grid" id="queue-grid">載入排程文案庫中…</div>
+  </div>
+
+  <div class="toast" id="toast">已複製！</div>
+
+  <script>
+    const DONE_KEY = 'marc_threads_scheduled_done_v1';
+    let doneSet = new Set();
+    try {
+      doneSet = new Set(JSON.parse(localStorage.getItem(DONE_KEY) || '[]'));
+    } catch {}
+
+    let allPosts = [];
+    let activeFilter = 'week1';
+
+    const grid = document.getElementById('queue-grid');
+    const progressPill = document.getElementById('progress-pill');
+    const toastEl = document.getElementById('toast');
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('is-show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toastEl.classList.remove('is-show'), 2100);
+    }
+
+    function saveDone() {
+      try {
+        localStorage.setItem(DONE_KEY, JSON.stringify(Array.from(doneSet)));
+      } catch {}
+    }
+
+    function formatUpcomingDate(offsetDays) {
+      const d = new Date();
+      d.setDate(d.getDate() + offsetDays);
+      const weekdays = ['日', '一', '二', '三', '四', '五', '六'];
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      const wd = weekdays[d.getDay()];
+      const prefix = offsetDays === 0 ? '今晚 ' : offsetDays === 1 ? '明晚 ' : '';
+      return `${prefix}${m}/${day} (${wd}) 20:00`;
+    }
+
+    async function copyText(text, label) {
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast(`✓ 已複製「${label}」！`);
+      } catch {
+        window.prompt(`複製 ${label}：`, text);
+      }
+    }
+
+    function render() {
+      progressPill.textContent = `已排程 ${doneSet.size} / ${allPosts.length} 篇`;
+
+      const list = allPosts
+        .map((post, idx) => ({ post, idx }))
+        .filter(({ post, idx }) => {
+          if (activeFilter === 'week1') return idx < 7;
+          if (activeFilter === 'todo') return !doneSet.has(post.id);
+          return true;
+        });
+
+      if (list.length === 0) {
+        grid.innerHTML =
+          '<div class="hero" style="text-align:center;">🎉 這批貼文你已經全部排程完成囉！可以切換「查看全部 14 天」繼續排下週。</div>';
+        return;
+      }
+
+      grid.innerHTML = '';
+      list.forEach(({ post, idx }) => {
+        const isDone = doneSet.has(post.id);
+        const dateLabel = formatUpcomingDate(idx);
+        const intentUrl = `https://www.threads.net/intent/post?text=${encodeURIComponent(post.text)}`;
+        const fileName = `marc-threads-${post.id}.jpg`;
+
+        const card = document.createElement('article');
+        card.className = `card${isDone ? ' is-done' : ''}`;
+        card.innerHTML = `
+          <div class="media-col">
+            <div class="thumb-wrap">
+              <img src="${post.imagePath}" alt="${post.altText || post.theme}" loading="lazy" />
+            </div>
+            <a href="${post.imagePath}" download="${fileName}" class="btn btn-outline btn-full">
+              ⬇ 下載這篇配圖
+            </a>
+          </div>
+          <div class="body-col">
+            <div class="card-head">
+              <div class="badges">
+                <span class="date-badge">📅 ${dateLabel}</span>
+                <span class="theme-badge">${post.id.toUpperCase()} · ${post.theme}</span>
+              </div>
+              <button type="button" class="done-toggle" data-toggle-done="${post.id}">
+                ${isDone ? '✓ 已排程到 Threads' : '○ 標記為已排程'}
+              </button>
+            </div>
+            <div class="post-text"></div>
+            <div class="reply-box">
+              <strong>💬 建議第一則留言（發佈後或同時補充網站連結，觸及率更好）：</strong>
+              <span class="reply-text"></span>
+            </div>
+            <div class="actions">
+              <a href="${intentUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                🚀 帶入文案開 Threads 排程 ↗
+              </a>
+              <button type="button" class="btn btn-outline" data-copy-main>
+                📋 複製主貼文
+              </button>
+              <button type="button" class="btn btn-outline" data-copy-reply>
+                🔗 複製第一則留言
+              </button>
+            </div>
+          </div>
+        `;
+
+        card.querySelector('.post-text').textContent = post.text;
+        card.querySelector('.reply-text').textContent = post.replySeed || '';
+
+        card.querySelector('[data-copy-main]').addEventListener('click', () => {
+          copyText(post.text, `${post.id} 主貼文`);
+        });
+        card.querySelector('[data-copy-reply]').addEventListener('click', () => {
+          copyText(post.replySeed || '', `${post.id} 第一則留言`);
+        });
+        card.querySelector('[data-toggle-done]').addEventListener('click', () => {
+          if (doneSet.has(post.id)) doneSet.delete(post.id);
+          else doneSet.add(post.id);
+          saveDone();
+          render();
+        });
+
+        grid.appendChild(card);
+      });
+    }
+
+    document.querySelectorAll('[data-filter]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeFilter = btn.dataset.filter;
+        document.querySelectorAll('[data-filter]').forEach((b) => b.classList.toggle('is-active', b === btn));
+        render();
+      });
+    });
+
+    fetch('threads-automation/queue.json', { cache: 'no-cache' })
+      .then((r) => r.json())
+      .then((data) => {
+        allPosts = Array.isArray(data.posts) ? data.posts : [];
+        render();
+      })
+      .catch(() => {
+        grid.innerHTML = '<div class="hero">無法讀取排程檔，請重新整理頁面。</div>';
+      });
+  </script>
+</body>
+</html>
