@@ -3,131 +3,132 @@
   "accountHandle": "@1130marc",
   "timezone": "Asia/Taipei",
   "scheduleHour": 20,
+  "batch": 2,
   "posts": [
     {
-      "id": "day-01",
-      "theme": "暖居晚安語錄",
-      "imagePath": "assets/weekly/week-05-snow-village.jpg",
-      "altText": "布丁狗圍著溫暖紅圍巾站在雪國小鎮與小雪人旁",
-      "text": "晚上八點了，今天辛苦你了🧣\n\n天氣涼涼的時候，布丁狗已經先圍好紅圍巾幫大家暖暖場。\n不用急著把明天要煩惱的事今晚想完，先把刺眼的大燈關掉，留一盞暖黃色的小燈給自己吧。\n\n你今晚回家後做的第一件放鬆小事是什麼？留言跟馬克和布丁狗聊聊 🍮✨\n\n#布丁狗與馬克 #暖居日常 #療癒插畫 #晚安語錄",
-      "replySeed": "如果今晚想抽一支療癒小籤，歡迎到我們的 3D 暖居客廳搖一支「今日暖居靈感籤」✨ 👉 https://marc60809-creator.github.io/#explore-hub",
-      "publishedAt": null
-    },
-    {
-      "id": "day-02",
-      "theme": "今日暖居靈感籤互動",
-      "imagePath": "assets/weekly/week-01-yokohama-night.jpg",
-      "altText": "布丁狗與馬芬在橫濱摩天輪暖黃夜景下手拿熱騰騰肉包散步",
-      "text": "今晚適合像剛出爐的布丁一樣，慢慢定型、慢慢發光 ✨\n\n馬克在網站裡藏了一個「今日暖居靈感籤」小籤筒，\n抽出來會告訴你今天布丁狗想陪你做什麼，還會配一張可以存下來的專屬插畫圖卡！\n\n有人抽到「焦糖大吉」或「墨鏡超吉」了嗎？截圖或留言報一下你的今日幸運小物吧 🍮💛\n\n#今日靈感籤 #布丁狗 #北歐暖居 #療癒小物",
-      "replySeed": "免費抽籤傳送門在這裡（不用登入就能抽，也能一鍵下載圖卡！）👉 https://marc60809-creator.github.io/#explore-hub",
-      "publishedAt": null
-    },
-    {
-      "id": "day-03",
-      "theme": "北歐生活小物性格測驗",
-      "imagePath": "assets/weekly/week-02-fuji-houtou.jpg",
-      "altText": "布丁狗在富士山楓紅窗景前享用熱騰騰的南瓜餺飥鍋",
-      "text": "如果把你的靈魂變成一件北歐居家小物，你覺得自己最像哪一個？🪑💡☕\n\nA. 溫潤橡木 Y 字單椅（溫柔可靠派）\nB. 層疊暖光吊燈（氛圍治癒家）\nC. 沙漏手沖咖啡壺（慢活細節控）\nD. 焦糖針織抱枕毯（鬆軟充電系）\n\n留言選一個字母，也可以去網站花 15 秒做完 3 題小測驗，看看布丁狗對你的悄悄話 🍮\n\n#心理測驗 #北歐生活美學 #布丁狗與馬克 #Hygge",
-      "replySeed": "3 題快測入口（測完可下載專屬插畫結果卡！）👉 https://marc60809-creator.github.io/#explore-hub",
-      "publishedAt": null
-    },
-    {
-      "id": "day-04",
-      "theme": "聖誕許願樹邀請",
-      "imagePath": "assets/weekly/week-04-christmas-market.jpg",
-      "altText": "布丁狗在雪夜燈海的聖誕市集中拿著棉花糖熱可可微笑",
-      "text": "晚上八點的許願時間 🎄✨\n\n今年快接近尾聲了，你心裡還有哪一個小小的願望想在冬天實現？\n不管是「每天睡飽八小時」、「工作順利不加班」，還是「抽到最愛的本命角色」都算數！\n\n留言寫下一個小願望，也可以直接去我們 3D 畫廊裡的聖誕許願樹掛一顆發光吊飾喔 💛\n\n#聖誕許願樹 #布丁狗與馬克 #冬日儀式感 #療癒日常",
-      "replySeed": "走進兩側開放式 3D 布丁狗畫廊，點擊聖誕樹就能掛上發光許願吊牌 🎄 👉 https://marc60809-creator.github.io/#stage-hero",
-      "publishedAt": null
-    },
-    {
-      "id": "day-05",
-      "theme": "布丁狗偷看互動",
-      "imagePath": "assets/weekly/week-08-cheeky-peek.jpg",
-      "altText": "布丁狗從木門邊可愛地偷看進來的療癒插畫",
-      "text": "布丁狗從門邊偷看你一眼 👀🍮\n\n「那個…請問你今天有乖乖喝水、而且沒有一直滑手機忘記休息嗎？」\n\n有的話請在底下回一個 💧，\n還沒的話現在立刻去喝兩口溫開水，布丁狗會在門後幫你加油的！\n\n#布丁狗 #喝水提醒 #療癒系 #日常小劇場",
-      "replySeed": "也可以來客廳點一下「給布丁狗摸摸頭」幫自己跟布丁狗一起充電 🖐️💛 👉 https://marc60809-creator.github.io/",
-      "publishedAt": null
-    },
-    {
-      "id": "day-06",
-      "theme": "北歐暖光小故事",
+      "id": "day-15",
+      "theme": "冬日棉被引力調查",
       "imagePath": "assets/weekly/week-06-christmas-comic.jpg",
-      "altText": "布丁狗與馬芬的冬日居家四格療癒故事插畫",
-      "text": "你知道為什麼北歐人晚上很少開刺眼的日光燈嗎？💡\n\n因為北歐冬天日照很短，設計師特別把吊燈做成三層弧形燈罩，讓光線經過折射柔和灑下來——不管從哪個角度抬頭看都不刺眼，連晚餐看起來都像淋了一層焦糖奶泡。\n\n你房間晚上喜歡開暖黃光，還是明亮白光呢？留言跟馬克分享 🌙\n\n#馬克的暖居圖鑑 #北歐設計 #居家氛圍 #布丁狗與馬克",
-      "replySeed": "更多白話又可愛的經典家具小故事，都在網站裡的《馬克的暖居圖鑑》🪑 👉 https://marc60809-creator.github.io/#explore-hub",
+      "altText": "布丁狗窩在溫暖冬日棉被裡微笑的四格插畫",
+      "text": "冬天早上的棉被是不是有超強重力場？🛌❄️\n\n布丁狗今天本來決定早起去客廳泡熱牛奶，結果鬧鐘按掉第三次才發現已經多睡了 20 分鐘。\n\n誠實作答：你平常早上是「鬧鐘一響秒起床派」，還是「至少按掉 3 次貪睡派」？留言舉手讓馬克看看誰是同類 🍮🙌\n\n#布丁狗與馬克 #冬日日常 #賴床同好會 #療癒插畫",
+      "replySeed": "如果今天還沒完全開機，來我們暖居網站抽一支「今日暖居靈感籤」幫自己溫柔開機 ✨ 👉 https://marc60809-creator.github.io/#explore-hub",
       "publishedAt": null
     },
     {
-      "id": "day-07",
-      "theme": "週末慢步充電",
-      "imagePath": "assets/weekly/week-03-fuji-autumn.jpg",
-      "altText": "布丁狗與馬芬在河口湖紅葉步道撿楓葉吃烤地瓜",
-      "text": "偶爾什麼計畫都不排，只是換一條沒走過的巷子散散步，也很幸福 🍁🍠\n\n布丁狗撿了一片紅通通的楓葉，馬芬緊緊抱著剛烤好的香甜地瓜。\n如果明天可以放自己半天假，你最想拿這半天做什麼事？\n\n留言說說你的理想慢活半日計畫吧 ✨\n\n#慢活日常 #布丁狗散步 #秋日療癒 #布丁狗與馬克",
-      "replySeed": "每週畫廊都有收藏布丁狗四季插畫，還能直接掛進 3D 客廳牆面畫框裡欣賞 🖼️ 👉 https://marc60809-creator.github.io/#explore-hub",
-      "publishedAt": null
-    },
-    {
-      "id": "day-08",
-      "theme": "酷酷墨鏡甩開煩惱",
-      "imagePath": "assets/weekly/week-07-sunglasses-peek.jpg",
-      "altText": "布丁狗戴著帥氣墨鏡從門邊酷酷探頭",
-      "text": "今天有沒有什麼煩人的小事，想交給墨鏡布丁狗幫你直接彈開？🕶️🍮\n\n真正鬆弛的大人，是把日常過得可愛，對無關緊要的焦慮保持一點點酷酷的距離。\n把今天最想丟掉的小煩惱留在留言區，今晚一起放生它吧！\n\n#墨鏡布丁狗 #煩惱退散 #可愛即正義 #布丁狗與馬克",
-      "replySeed": "心情悶悶的話，進我們 3D 客廳放一首黑膠聖誕音樂慢慢深呼吸 🎵 👉 https://marc60809-creator.github.io/#stage-hero",
-      "publishedAt": null
-    },
-    {
-      "id": "day-09",
-      "theme": "主理人暖居小劇場",
+      "id": "day-16",
+      "theme": "3D 開放式畫廊漫步",
       "imagePath": "assets/weekly/mark-purin-avatar.jpg",
-      "altText": "馬克抱著戴紅圍巾的布丁狗微笑的溫馨插畫",
-      "text": "嗨～晚上八點來跟大家打聲招呼！👋🍮\n\n這裡是馬克跟布丁狗一起佈置的線上暖居小客廳。\n其實不管你有沒有買東西，只要累的時候想找個安靜可愛的角落待一會兒、聽聽黑膠、摸摸布丁狗頭，這裡永遠為你亮著一盞暖燈。\n\n你們平常都是幾點開始進入自己的「Me Time 放鬆時段」呢？🌙\n\n#布丁狗與馬克 #MarcAndPompompurin #暖居客廳 #療癒空間",
-      "replySeed": "首頁的「暖居小劇場」可以點客廳裡的紅圍巾、手沖壺和單椅，偷聽馬克與布丁狗鬥嘴喔 👉 https://marc60809-creator.github.io/",
+      "altText": "馬克抱著布丁狗的主視覺療癒插畫",
+      "text": "馬克把網站裡的 3D 布丁狗畫廊改成「兩側完全開放」的展覽空間了 🖼️✨\n\n現在走進去可以 360 度慢慢轉一圈，前後兩面畫牆掛滿布丁狗四季插畫，旁邊還有一棵會閃閃發光的聖誕許願樹。\n\n你進畫廊最喜歡哪一張布丁狗插畫？橫濱夜景、富士山暖鍋，還是門邊墨鏡偷看呢？留言告訴我們 💛\n\n#3D畫廊 #布丁狗與馬克 #線上看展 #療癒空間",
+      "replySeed": "免費入館參觀傳送門（點畫作還能放大細看喔！）👉 https://marc60809-creator.github.io/#stage-hero",
       "publishedAt": null
     },
     {
-      "id": "day-10",
-      "theme": "北歐單椅與午睡哲學",
+      "id": "day-17",
+      "theme": "焦糖布丁吃法派系",
       "imagePath": "assets/weekly/week-02-fuji-houtou.jpg",
-      "altText": "布丁狗坐在溫暖木質窗邊享受美食與風景",
-      "text": "布丁狗說：一張好椅子的最高標準，就是靠上去 5 分鐘會想打瞌睡 🪑💤\n\n北歐經典的 Y 字橡木單椅，用蒸氣把一整根實木彎成溫柔的弧度，再加上 120 公尺手工編織紙繩坐墊——好好保養甚至能陪伴三代人超過 50 年。\n\n你家裡有沒有一件「用了很久、越用越喜歡」的長壽愛物？歡迎留言分享！\n\n#北歐家具故事 #永續生活 #馬克的暖居圖鑑 #布丁狗",
-      "replySeed": "在網站《馬克的暖居圖鑑》裡有布丁狗親自評分的試坐筆記 ★★★★★ 👉 https://marc60809-creator.github.io/#explore-hub",
+      "altText": "布丁狗面對熱騰騰美食露出幸福笑容的窗邊插畫",
+      "text": "晚上八點的靈魂拷問來了 🍮🥄\n\n吃焦糖布丁的時候，你是哪一派？\n① 一口氣挖到底，把苦甜焦糖跟滑嫩布丁一起吃\n② 先吃上面原味，把最香的焦糖留到最後一口\n③ 喜歡整顆倒扣在盤子上搖晃兩下再動手\n\n布丁狗堅持一定要選 ③ 才有儀式感！你是哪一派？留言報上名來～\n\n#布丁狗 #甜點哲學 #晚間小互動 #布丁狗與馬克",
+      "replySeed": "客廳首頁可以按一下「送一顆焦糖布丁」，看看布丁狗會偷偷跟你說什麼話 🍮 👉 https://marc60809-creator.github.io/",
       "publishedAt": null
     },
     {
-      "id": "day-11",
-      "theme": "黑膠與冬夜儀式感",
-      "imagePath": "assets/weekly/week-01-yokohama-night.jpg",
-      "altText": "暖黃燈光映照下的港灣夜晚與布丁狗",
-      "text": "晚上八點，最適合把手機放遠十分鐘、配一點輕輕的音樂 🎵✨\n\n馬克在我們的 3D 原木餐桌左邊擺了一台復古胡桃木黑膠唱片機，點一下唱臂就會慢慢放下，響起帶有微微黑膠炒豆聲的冬日旋律。\n\n大家晚上放空時都喜歡聽哪一類背景音樂？Lo-fi、爵士、雨聲，還是完全安靜呢？\n\n#黑膠唱片 #冬夜儀式感 #3D暖居空間 #布丁狗與馬克",
-      "replySeed": "點進網站 3D 居家餐桌，按一下左邊的胡桃木黑膠機就能直接聽喔 🎶 👉 https://marc60809-creator.github.io/#stage-hero",
+      "id": "day-18",
+      "theme": "辦公桌上的心靈逃生口",
+      "imagePath": "assets/weekly/week-08-cheeky-peek.jpg",
+      "altText": "布丁狗從門邊調皮探頭偷看的療癒插畫",
+      "text": "工作或讀書到下午三點眼神開始渙散時，你的「桌上回血神器」是什麼？💻👀\n\n馬克的辦公桌上永遠會放一杯溫熱飲品、一盞暖光小檯燈，還有一隻盯著你看的小可愛。\n\n留言分享你桌上最常拯救你心情的一樣小物吧！（沒有的話就先借這隻偷看布丁狗幫你撐一下 🍮）\n\n#辦公桌日常 #上班族療癒 #布丁狗 #暖居提案",
+      "replySeed": "網站裡也有一間可以 360 度旋轉的「3D 辦公桌空間」，歡迎來逛逛馬克的書桌佈置 ⌨️ 👉 https://marc60809-creator.github.io/#stage-hero",
       "publishedAt": null
     },
     {
-      "id": "day-12",
-      "theme": "社群實拍徵稿互動",
-      "imagePath": "assets/weekly/week-04-christmas-market.jpg",
-      "altText": "閃亮聖誕市集裡開心的布丁狗與朋友",
-      "text": "好奇大家書桌或床頭現在擺著哪一隻「最療癒的桌上守護神」？🧸✨\n\n不管是布丁狗、大耳狗、帕洽狗、吉伊卡哇，還是任何讓你看了會笑出來的小擺飾——\n歡迎在 Threads 發文標記 @1130marc 曬出你的可愛角落，馬克看到都會去按愛心留言，還會精選收進網站的同好牆喔 💛\n\n#桌面風景 #三麗鷗同好 #吉伊卡哇 #布丁狗與馬克",
-      "replySeed": "想先逛逛大家在網站留下的暖心故事與 3D 畫廊，點這裡進門 🚪 👉 https://marc60809-creator.github.io/#community-board",
-      "publishedAt": null
-    },
-    {
-      "id": "day-13",
-      "theme": "手沖咖啡與慢活早晨",
+      "id": "day-19",
+      "theme": "北歐原木與時間痕跡",
       "imagePath": "assets/weekly/week-03-fuji-autumn.jpg",
-      "altText": "秋日暖陽下的布丁狗與馬芬",
-      "text": "明天早上醒來，幫自己多留三分鐘慢慢泡一杯熱飲吧 ☕🍮\n\n手沖咖啡需要先用熱水慢慢悶蒸 30 秒，急不得；其實很多美好的事也一樣，慢半拍反而更能聞到藏在生活裡的香氣。\n\n明天早上的第一杯，你會選拿鐵、美式、熱奶茶，還是溫開水呢？留言喊一聲！\n\n#早晨儀式 #慢活美學 #布丁狗與馬克 #暖居提案",
-      "replySeed": "睡前先來網站抽一支明天的好運「暖居靈感籤」吧 ✨ 👉 https://marc60809-creator.github.io/#explore-hub",
+      "altText": "布丁狗與馬芬在秋日楓葉湖畔漫步的溫馨插畫",
+      "text": "北歐美學裡有一個很溫柔的詞，叫做「Patina（時間的包漿）」🪵✨\n\n意思是實木餐桌、亞麻桌布或心愛的小杯子，用久了留下的細微痕跡並不是變舊，而是「好好生活過」的證明。\n\n你身邊有沒有一件陪了你超過三年、怎麼看都還是好喜歡的日常小物呢？\n\n#馬克的暖居圖鑑 #北歐生活美學 #永續日常 #布丁狗與馬克",
+      "replySeed": "想看更多可愛又白話的經典設計小故事，都在《馬克的暖居圖鑑》🪑 👉 https://marc60809-creator.github.io/#explore-hub",
       "publishedAt": null
     },
     {
-      "id": "day-14",
-      "theme": "兩週年華軟綿晚安",
+      "id": "day-20",
+      "theme": "週末前夕獎勵晚餐",
+      "imagePath": "assets/weekly/week-01-yokohama-night.jpg",
+      "altText": "布丁狗與馬芬在橫濱暖黃夜景下開心拿著熱肉包",
+      "text": "熬過一整個禮拜，今晚最想用哪一道美食犒賞自己？🍜🥟🍰\n\n布丁狗提議熱騰騰大肉包＋奶茶，馬克投票給暖呼呼火鍋。\n不管今天過得順不順利，都值得好好吃一頓自己喜歡的晚餐！\n\n留言寫下你今晚最想吃的一道食物，讓大家一起流口水吧 💛\n\n#週末前夕 #療癒美食 #布丁狗與馬克 #晚安互動",
+      "replySeed": "吃飽後歡迎來網站 3D 客廳按一下黑膠唱片機，邊聽聖誕老歌邊放空 🎵 👉 https://marc60809-creator.github.io/#stage-hero",
+      "publishedAt": null
+    },
+    {
+      "id": "day-21",
+      "theme": "幸運配件小秘密",
+      "imagePath": "assets/weekly/week-05-snow-village.jpg",
+      "altText": "繫著紅色肉球圍巾的布丁狗與小雪人",
+      "text": "布丁狗出門有兩樣絕對不能忘記的東西：咖啡色貝雷帽，還有冬天這條紅圍巾 🧣✨\n\n戴上自己喜歡的顏色，好像整個人就會多一層溫柔的保護罩。\n你出門時有沒有一個「沒帶就會覺得少一味」的隨身幸運小物或顏色呢？留言跟我們分享！\n\n#幸運色 #冬日穿搭小物 #布丁狗 #暖居日常",
+      "replySeed": "想知道今天的專屬暖居幸運色是什麼？進網站搖一支靈感籤立刻揭曉 🎨 👉 https://marc60809-creator.github.io/#explore-hub",
+      "publishedAt": null
+    },
+    {
+      "id": "day-22",
+      "theme": "不花錢的聖誕願望接龍",
+      "imagePath": "assets/weekly/week-04-christmas-market.jpg",
+      "altText": "雪夜聖誕市集閃亮燈海中的布丁狗",
+      "text": "如果聖誕老人今年只能實現你一個「不用花錢」的願望，你會許什麼？🎄🌟\n\n馬克許願：「每天都能一覺到天亮、不做奇怪的夢。」\n布丁狗許願：「希望看到這篇貼文的大家，明天都能遇見一件會微笑的小事。」\n\n換你接龍！留言寫下你的無價聖誕小願望吧 💛\n\n#聖誕許願樹 #暖心接龍 #布丁狗與馬克 #冬日祝福",
+      "replySeed": "也歡迎直接把願望掛上我們 3D 畫廊的發光聖誕許願樹喔 🎄✨ 👉 https://marc60809-creator.github.io/#stage-hero",
+      "publishedAt": null
+    },
+    {
+      "id": "day-23",
+      "theme": "三種居家光影投票",
       "imagePath": "assets/weekly/week-06-christmas-comic.jpg",
-      "altText": "布丁狗窩在溫暖棉被裡安穩入睡的四格插畫",
-      "text": "忙完一整天，是時候把自己裹進鬆軟的被窩裡充電了 🛌💛\n\n布丁狗已經先幫忙暖好被子，還偷偷留了一句話給你：\n「不用等到什麼大節日，今天有認真過生活的你，就已經超級棒了！」\n\n今晚給自己打幾分呢？不管幾分，布丁狗都先幫你加滿到 100 分 🍮✨\n\n#晚安布丁狗 #自我照顧 #療癒系插畫 #布丁狗與馬克",
-      "replySeed": "睡前來客廳點一下送布丁狗一顆焦糖布丁，祝你今晚做個甜甜的好夢 🍮🌙 👉 https://marc60809-creator.github.io/",
+      "altText": "晨光到壁爐暖夜的布丁狗冬日居家四格漫畫",
+      "text": "一天當中，你最喜歡家裡哪一個時刻的光線？☀️🌤️🌙\n\n1️⃣ 晨光 08:30：斜斜灑進木地板的清爽微光\n2️⃣ 暖陽午後：帶點金黃色、適合泡茶發呆的溫柔光影\n3️⃣ 溫馨暖夜：只留一盞層疊黃光吊燈的安心氛圍\n\n留言選 1、2 或 3！網站左下角的光影溫度計三種都能親手調調看喔 💡\n\n#光影美學 #北歐暖居 #布丁狗與馬克 #生活儀式感",
+      "replySeed": "點進 3D 居家空間，上下滑動左下角溫度計就能切換「晨光 → 午後 → 暖夜」✨ 👉 https://marc60809-creator.github.io/#stage-hero",
+      "publishedAt": null
+    },
+    {
+      "id": "day-24",
+      "theme": "可愛小夥伴性格測驗",
+      "imagePath": "assets/weekly/week-07-sunglasses-peek.jpg",
+      "altText": "戴著墨鏡從門邊帥氣探頭的布丁狗",
+      "text": "測一下大家的真實屬性！🕶️🍮\n\n當朋友突然心情不好找你聊天，你通常是哪一種療癒隊友？\nA. 安靜陪在旁邊遞衛生紙和熱茶（橡木單椅型）\nB. 放首好聽的歌、把氣氛變溫暖（暖光吊燈型）\nC. 帶對方去喝咖啡散步換心情（手沖慢活型）\nD. 直接塞甜點＋講冷笑話逗笑對方（針織暖毯型）\n\n留言回 A / B / C / D 看看你是哪一款北歐生活小物！\n\n#心理測驗 #療癒系朋友 #北歐小物測驗 #布丁狗與馬克",
+      "replySeed": "完整 3 題北歐生活小物性格測驗在這裡，測完還能下載專屬布丁狗結果圖卡 📥 👉 https://marc60809-creator.github.io/#explore-hub",
+      "publishedAt": null
+    },
+    {
+      "id": "day-25",
+      "theme": "客廳小劇場彩蛋分享",
+      "imagePath": "assets/weekly/mark-purin-avatar.jpg",
+      "altText": "馬克與布丁狗溫馨擁抱插畫",
+      "text": "偷偷問一下：進過我們網站首頁「暖居小劇場」的朋友，你有把客廳 5 個小彩蛋全部點完嗎？🔍✨\n\n紅圍巾、手沖咖啡、Y 字單椅、暖光吊燈、還有布丁狗的藏寶櫃——\n每點一樣都會跳出馬克跟布丁狗私底下的可愛拌嘴，布丁狗還一直想霸佔我的橡木單椅午睡 😂\n\n你最喜歡客廳裡哪一個角落的對話？\n\n#暖居小劇場 #布丁狗與馬克 #互動網站 #日常拌嘴",
+      "replySeed": "還沒聽過兩人鬥嘴的話，點進首頁只要 10 秒就能玩一圈 🧣☕ 👉 https://marc60809-creator.github.io/",
+      "publishedAt": null
+    },
+    {
+      "id": "day-26",
+      "theme": "給忙碌大人的溫柔提醒",
+      "imagePath": "assets/weekly/week-05-snow-village.jpg",
+      "altText": "細雪紛飛的溫泉小鎮與微笑布丁狗",
+      "text": "今晚想輕輕提醒一個很容易被忘記的事 ❄️💛\n\n就算今天沒有完成什麼了不起的大目標、進度條只往前挪了一點點——\n只要你有好好吃飯、好好呼吸、平安走到晚上八點，就已經非常厲害了。\n\n在底下留一個 🍮 給今天的自己拍拍肩膀吧！\n\n#自我照顧 #溫柔語錄 #布丁狗與馬克 #晚安充電",
+      "replySeed": "累了就來首頁點一下「給布丁狗摸摸頭」，一起把能量補滿 💛 👉 https://marc60809-creator.github.io/",
+      "publishedAt": null
+    },
+    {
+      "id": "day-27",
+      "theme": "理想發呆地點四選一",
+      "imagePath": "assets/weekly/week-03-fuji-autumn.jpg",
+      "altText": "河口湖楓紅步道與富士山遠景下的布丁狗",
+      "text": "如果現在有一道任意門，打開就能去發呆一小時，你想選哪裡？🚪✨\n\n🎡 晚風微涼的橫濱港灣摩天輪下\n🍁 滿地楓葉配烤地瓜的富士山湖畔\n❄️ 飄著細雪的木造溫泉老街\n🛋️ 放著黑膠音樂的溫暖自家被窩\n\n留言選一個！馬克跟布丁狗已經在被窩跟湖畔之間陷入選擇障礙了 😂\n\n#任意門 #周末發呆計畫 #布丁狗插畫 #療癒日常",
+      "replySeed": "這四個場景的插畫都能在網站「每週療癒畫廊」放大欣賞，還能一鍵掛上 3D 客廳牆面喔 🖼️ 👉 https://marc60809-creator.github.io/#explore-hub",
+      "publishedAt": null
+    },
+    {
+      "id": "day-28",
+      "theme": "兩週陪伴感謝與點菜",
+      "imagePath": "assets/weekly/week-04-christmas-market.jpg",
+      "altText": "燈火通明的冬日聖誕市集與開心揮手的布丁狗",
+      "text": "謝謝你這兩個禮拜每晚八點路過這裡，陪馬克和布丁狗一起聊天、抽籤、放空 🍮✨\n\n我們希望這個小帳號就像轉角一盞不會熄滅的暖黃小燈，不管什麼時候滑到都能讓你嘴角彎一下。\n\n下一個 14 天，你最想多看哪一種主題？\n① 更多布丁狗插畫與晚安小語\n② 更多北歐經典家具／暖居小故事\n③ 更多互動小測驗或同好實拍徵集\n\n留言 1、2 或 3 點菜給馬克吧 💛\n\n#布丁狗與馬克 #感謝陪伴 #暖居日常 #Threads互動",
+      "replySeed": "也歡迎在 Threads 隨時發文標記 @1130marc 分享你的可愛角落，我們都會去互動喔 ✨ 👉 https://marc60809-creator.github.io/#community-board",
       "publishedAt": null
     }
   ]
