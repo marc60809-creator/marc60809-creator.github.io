@@ -4660,18 +4660,18 @@ body {
 
 .purin-sticker-btn {
   position: relative;
-  width: 84px;
-  height: 84px;
-  border-radius: 22px;
-  border: 2px solid rgba(170, 146, 73, 0.45);
+  width: 128px;
+  height: 128px;
+  border-radius: 28px;
+  border: 2.2px solid rgba(170, 146, 73, 0.48);
   background: radial-gradient(circle at 50% 42%, #FFFDF5 0%, #FAF0D7 100%);
-  padding: 5px;
+  padding: 2px;
   cursor: pointer;
   flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 10px 24px rgba(170, 146, 73, 0.16);
+  box-shadow: 0 12px 28px rgba(170, 146, 73, 0.18);
   transition: transform 0.2s ease, border-color 0.2s ease, background 0.25s ease;
 }
 
@@ -4721,17 +4721,17 @@ body {
 
 .purin-mood-badge {
   position: absolute;
-  bottom: -9px;
+  bottom: -11px;
   left: 50%;
   transform: translateX(-50%);
   white-space: nowrap;
   background: var(--ink);
   color: #FFFFFF;
-  font-size: 10px;
+  font-size: 11.5px;
   font-weight: 700;
-  padding: 2px 8px;
+  padding: 3px 11px;
   border-radius: 999px;
-  box-shadow: 0 4px 10px rgba(47, 42, 36, 0.2);
+  box-shadow: 0 4px 12px rgba(47, 42, 36, 0.22);
 }
 
 .purin-sticker-btn.is-happy .purin-mood-badge {
@@ -4855,7 +4855,7 @@ body {
   }
 
   .purin-sticker-btn {
-    width: 78px;
-    height: 78px;
+    width: 124px;
+    height: 124px;
   }
 }
