@@ -1058,25 +1058,72 @@ export function initStoryExperience({ onJumpToScene }) {
   }
 
   // --------------------------------------------------------------------------
-  // D. PET POMPOMPURIN / GIVE PUDDING COUNTER (給布丁狗摸摸頭／送布丁)
+  // D. HEART-TO-HAPPY POMPOMPURIN EASTER EGG & PET/PUDDING COUNTER
+  //    Click the Heart ♡ (or sticker / pudding) -> Teary Purin jumps into Happy Purin!
+  //    Click "偷吃一口" -> Turns into Pouty Steaming Purin until cheered up by ♡!
   // --------------------------------------------------------------------------
   const PET_STORAGE_KEY = 'marc_purin_pet_counter_v1';
   const BASE_PATS = 1284;
   const BASE_PUDDINGS = 869;
 
-  const PAT_LINES = [
-    '嗚哇～頭頂暖暖的好舒服，尾巴忍不住一直搖！',
-    '貝雷帽差點被摸歪了啦…不過好喜歡，再多摸一下♪',
-    '呼嚕呼嚕～今天也被溫柔對待了，祝你今天一樣好運！',
-    '馬克你看！有人來客廳幫我摸摸頭充電了💛',
+  const STICKER_SRCS = {
+    plead: 'assets/stickers/purin-plead.png',
+    happy: 'assets/stickers/purin-happy.png',
+    pouty: 'assets/stickers/purin-pouty.png',
+  };
+
+  // Preload all 3 transparent die-cut sticker PNGs for instant 0ms mood swap!
+  Object.values(STICKER_SRCS).forEach((src) => {
+    const img = new Image();
+    img.src = src;
+  });
+
+  const HEART_LINES = [
+    '耶！！按一下愛心我就開心起飛啦 🙌✨',
+    '嗚哇～頭頂跟心裡都暖呼呼的，尾巴轉成直升機啦！',
+    '被你按了愛心瞬間復活！今天的好運也分你一半 💛',
+    '馬克你看！有人按愛心把我哄得超開心 🍮✨',
   ];
 
   const PUDDING_LINES = [
     '哇！！是焦糖布丁！！分馬克一口嗎…嗯還是自己吃光好了🍮',
     '入口即化的幸福味道～這是今天收到的最棒禮物！',
-    '謝謝你的布丁！我要把它端上橡木餐桌配暖光慢慢享用✨',
-    '布丁能量 100% 補滿！藏寶櫃巡邏隊準備出發～',
+    '布丁能量 100% 補滿！直接開心起飛到屋頂啦 ✨',
+    '謝謝你的焦糖布丁！明天也要一起可可愛愛喔 💛',
   ];
+
+  const POUTY_LINES = [
+    '哼！！不准偷吃我的焦糖布丁啦！快按愛心 ♡ 哄我 😤💨',
+    '氣噗噗！那是我留到晚上八點吃的布丁耶！按愛心才原諒你 😤',
+    '雙手抱胸生氣三秒鐘！…好啦按一下愛心就馬上消氣 🥺',
+  ];
+
+  let chimeCtx = null;
+  function playCuteChime(mode = 'happy') {
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      if (!chimeCtx) chimeCtx = new AudioCtx();
+      if (chimeCtx.state === 'suspended') chimeCtx.resume();
+      const now = chimeCtx.currentTime;
+      const notes = mode === 'pouty' ? [349.23, 293.66] : [523.25, 659.25, 783.99, 1046.5];
+      notes.forEach((freq, i) => {
+        const osc = chimeCtx.createOscillator();
+        const gain = chimeCtx.createGain();
+        osc.type = mode === 'pouty' ? 'triangle' : 'sine';
+        osc.frequency.setValueAtTime(freq, now + i * 0.065);
+        gain.gain.setValueAtTime(0.001, now + i * 0.065);
+        gain.gain.exponentialRampToValueAtTime(0.065, now + i * 0.065 + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.065 + 0.22);
+        osc.connect(gain);
+        gain.connect(chimeCtx.destination);
+        osc.start(now + i * 0.065);
+        osc.stop(now + i * 0.065 + 0.24);
+      });
+    } catch {
+      // Ignore audio restrictions silently
+    }
+  }
 
   function loadPetStats() {
     try {
@@ -1103,19 +1150,74 @@ export function initStoryExperience({ onJumpToScene }) {
   }
 
   const petStats = loadPetStats();
+  let sessionHearts = 0;
   let patLineIdx = 0;
   let puddingLineIdx = 0;
+  let poutyLineIdx = 0;
+  let calmBackTimer = null;
+
+  const stickerBtn = document.getElementById('btn-purin-sticker');
+  const moodImg = document.getElementById('purin-mood-img');
+  const moodBadge = document.getElementById('purin-mood-badge');
+  const heartMagicBtn = document.getElementById('btn-purin-heart');
+  const heartMagicLabel = document.getElementById('heart-magic-label');
+  const teaseBtn = document.getElementById('btn-purin-tease');
+  const sharePurinHeartBtn = document.getElementById('btn-share-purin-heart');
+
+  function setPurinMood(mood) {
+    if (!moodImg || !stickerBtn) return;
+    moodImg.src = STICKER_SRCS[mood] || STICKER_SRCS.plead;
+    stickerBtn.classList.remove('is-plead', 'is-happy', 'is-pouty', 'is-jumping');
+    void stickerBtn.offsetWidth;
+    stickerBtn.classList.add(`is-${mood}`, 'is-jumping');
+
+    if (mood === 'happy') {
+      moodImg.alt = '開心起飛歡呼的布丁狗';
+      if (moodBadge) moodBadge.textContent = sessionHearts >= 5 ? `🚀 ${sessionHearts}連擊超開心！` : '✨ 開心起飛！';
+      if (heartMagicBtn) heartMagicBtn.classList.add('is-liked');
+      if (heartMagicLabel) heartMagicLabel.textContent = sessionHearts > 1 ? `已送愛心 ×${sessionHearts}！` : '布丁狗超開心！';
+      const heartIcon = heartMagicBtn?.querySelector('.heart-svg-icon');
+      if (heartIcon) heartIcon.textContent = '♥';
+    } else if (mood === 'pouty') {
+      moodImg.alt = '氣噗噗雙手抱胸冒煙的布丁狗';
+      if (moodBadge) moodBadge.textContent = '😤 氣噗噗！';
+      if (heartMagicBtn) heartMagicBtn.classList.remove('is-liked');
+      if (heartMagicLabel) heartMagicLabel.textContent = '快按愛心 ♡ 哄他！';
+      const heartIcon = heartMagicBtn?.querySelector('.heart-svg-icon');
+      if (heartIcon) heartIcon.textContent = '♡';
+    } else {
+      moodImg.alt = '委屈水汪汪的布丁狗';
+      if (moodBadge) moodBadge.textContent = '🥺 求安慰';
+      if (heartMagicBtn) heartMagicBtn.classList.remove('is-liked');
+      if (heartMagicLabel) heartMagicLabel.textContent = '按一下愛心讓他開心！';
+      const heartIcon = heartMagicBtn?.querySelector('.heart-svg-icon');
+      if (heartIcon) heartIcon.textContent = '♡';
+    }
+
+    // After 7.5s of idle joy, gently drift back to pleading so visitors can press ♡ again!
+    clearTimeout(calmBackTimer);
+    if (mood === 'happy') {
+      calmBackTimer = setTimeout(() => {
+        setPurinMood('plead');
+      }, 7500);
+    }
+  }
 
   function syncPetCounters(reactionText = null) {
     const totalPats = BASE_PATS + petStats.pats;
     const totalPuddings = BASE_PUDDINGS + petStats.puddings;
 
-    document.querySelectorAll('[data-pet-count="pat"]').forEach((el) => {
+    document.querySelectorAll('[data-pet-count="pat"], [data-pet-count="heart"]').forEach((el) => {
       el.textContent = totalPats.toLocaleString();
     });
     document.querySelectorAll('[data-pet-count="pudding"]').forEach((el) => {
       el.textContent = totalPuddings.toLocaleString();
     });
+    if (sharePurinHeartBtn) {
+      const countPhrase = sessionHearts > 0 ? `連續按了 ${sessionHearts} 下愛心 ♡，` : '按了一下愛心 ♡，';
+      const shareText = `🍮 我在布丁狗與馬克網站${countPhrase}委屈布丁狗瞬間開心起飛了！💛✨ 你按了幾下？\n👉 https://marc60809-creator.github.io/ @1130marc`;
+      sharePurinHeartBtn.href = buildThreadsIntentUrl(shareText);
+    }
     if (reactionText) {
       document.querySelectorAll('[data-pet-reaction]').forEach((el) => {
         el.textContent = reactionText;
@@ -1126,41 +1228,75 @@ export function initStoryExperience({ onJumpToScene }) {
     }
   }
 
-  function spawnFloatingBurst(anchorBtn, emoji) {
-    const rect = anchorBtn.getBoundingClientRect();
-    for (let i = 0; i < 3; i++) {
+  function spawnFloatingBurst(anchorEl, emojis = ['💛', '❤️', '✨']) {
+    if (!anchorEl) return;
+    const rect = anchorEl.getBoundingClientRect();
+    const list = Array.isArray(emojis) ? emojis : [emojis];
+    for (let i = 0; i < 6; i++) {
       const span = document.createElement('span');
       span.className = 'pet-float-burst';
-      span.textContent = emoji;
-      span.style.left = `${rect.left + rect.width * (0.25 + Math.random() * 0.5)}px`;
-      span.style.top = `${rect.top + window.scrollY - 6}px`;
-      span.style.setProperty('--dx', `${(Math.random() - 0.5) * 48}px`);
+      span.textContent = list[i % list.length];
+      span.style.left = `${rect.left + rect.width * (0.15 + Math.random() * 0.7)}px`;
+      span.style.top = `${rect.top + window.scrollY - 4}px`;
+      span.style.setProperty('--dx', `${(Math.random() - 0.5) * 92}px`);
       document.body.appendChild(span);
-      setTimeout(() => span.remove(), 950);
+      setTimeout(() => span.remove(), 980);
     }
   }
 
-  document.querySelectorAll('[data-pet-action="pat"]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      petStats.pats += 1;
-      savePetStats(petStats);
-      const line = PAT_LINES[patLineIdx % PAT_LINES.length];
+  function triggerHappyHeart(anchorEl) {
+    petStats.pats += 1;
+    sessionHearts += 1;
+    savePetStats(petStats);
+    playCuteChime('happy');
+    setPurinMood('happy');
+
+    let line;
+    if (sessionHearts === 5) {
+      line = '連續按 5 下愛心！布丁狗已經開心飛到屋頂啦 🚀🍮';
+    } else if (sessionHearts === 10) {
+      line = '10 連擊超級大吉！布丁狗宣布你今天全宇宙最好運 💛🎉';
+    } else {
+      line = HEART_LINES[patLineIdx % HEART_LINES.length];
       patLineIdx += 1;
-      syncPetCounters(`🍮 布丁狗：「${line}」`);
-      spawnFloatingBurst(btn, '💛');
-    });
+    }
+
+    syncPetCounters(`✨ 布丁狗：「${line}」`);
+    spawnFloatingBurst(stickerBtn || anchorEl, ['❤️', '💛', '✨', '🍮']);
+  }
+
+  document.querySelectorAll('[data-pet-action="pat"], [data-pet-action="heart"]').forEach((btn) => {
+    btn.addEventListener('click', () => triggerHappyHeart(btn));
   });
+
+  if (stickerBtn) {
+    stickerBtn.addEventListener('click', () => triggerHappyHeart(stickerBtn));
+  }
 
   document.querySelectorAll('[data-pet-action="pudding"]').forEach((btn) => {
     btn.addEventListener('click', () => {
       petStats.puddings += 1;
+      sessionHearts += 1;
       savePetStats(petStats);
+      playCuteChime('happy');
+      setPurinMood('happy');
       const line = PUDDING_LINES[puddingLineIdx % PUDDING_LINES.length];
       puddingLineIdx += 1;
       syncPetCounters(`🍮 布丁狗：「${line}」`);
-      spawnFloatingBurst(btn, '🍮');
+      spawnFloatingBurst(stickerBtn || btn, ['🍮', '💛', '✨']);
     });
   });
+
+  if (teaseBtn) {
+    teaseBtn.addEventListener('click', () => {
+      playCuteChime('pouty');
+      setPurinMood('pouty');
+      const line = POUTY_LINES[poutyLineIdx % POUTY_LINES.length];
+      poutyLineIdx += 1;
+      syncPetCounters(`😤 布丁狗：「${line}」`);
+      spawnFloatingBurst(stickerBtn || teaseBtn, ['💨', '😤', '🍮']);
+    });
+  }
 
   syncPetCounters();
 }

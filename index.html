@@ -264,25 +264,61 @@
         </aside>
       </div>
 
-      <!-- Bottom Strip: Pet Pompompurin Counter + Story-Driven Entry Buttons -->
+      <!-- Bottom Strip: Interactive Heart-to-Happy Purin Easter Egg + Story-Driven Entry Buttons -->
       <div class="theater-bottom-bar">
-        <div class="pet-counter-bar" aria-label="給布丁狗摸摸頭與送布丁互動">
-          <button type="button" class="pet-btn" data-pet-action="pat">
-            <span class="pet-btn-emoji" aria-hidden="true">🖐️</span>
-            <span class="pet-btn-label">給布丁狗摸摸頭</span>
-            <span class="pet-btn-count" data-pet-count="pat">1,284</span>
+        <div class="purin-heart-stage" id="purin-heart-stage" aria-label="按一下愛心讓委屈布丁狗開心起飛互動彩蛋">
+          <button
+            type="button"
+            class="purin-sticker-btn is-plead"
+            id="btn-purin-sticker"
+            aria-label="點擊讓委屈布丁狗開心起飛"
+            title="按一下愛心 ♡ 讓委屈布丁狗開心起飛！"
+          >
+            <img
+              id="purin-mood-img"
+              src="assets/stickers/purin-plead.png"
+              alt="委屈水汪汪的布丁狗"
+              class="purin-mood-img"
+            />
+            <span class="purin-mood-badge" id="purin-mood-badge">🥺 求安慰</span>
           </button>
-          <button type="button" class="pet-btn is-pudding" data-pet-action="pudding">
-            <span class="pet-btn-emoji" aria-hidden="true">🍮</span>
-            <span class="pet-btn-label">送一顆焦糖布丁</span>
-            <span class="pet-btn-count" data-pet-count="pudding">869</span>
-          </button>
-          <div class="pet-reaction-pill" data-pet-reaction>
-            🍮 布丁狗：「路過不用買東西也可以摸摸我喔～！」
+
+          <div class="purin-heart-controls">
+            <div class="purin-heart-row">
+              <button type="button" class="heart-magic-btn" id="btn-purin-heart" data-pet-action="heart">
+                <span class="heart-svg-icon" aria-hidden="true">♡</span>
+                <span id="heart-magic-label">按一下愛心讓他開心！</span>
+                <span class="pet-btn-count" data-pet-count="heart">1,284</span>
+              </button>
+              <button type="button" class="pet-btn is-pudding" data-pet-action="pudding">
+                <span class="pet-btn-emoji" aria-hidden="true">🍮</span>
+                <span class="pet-btn-label">送焦糖布丁</span>
+                <span class="pet-btn-count" data-pet-count="pudding">869</span>
+              </button>
+              <button type="button" class="pet-btn is-tease" id="btn-purin-tease" title="調皮偷吃一口布丁看看布丁狗的反應">
+                <span class="pet-btn-emoji" aria-hidden="true">😤</span>
+                <span class="pet-btn-label">偷吃一口</span>
+              </button>
+            </div>
+
+            <div class="purin-reaction-row">
+              <div class="pet-reaction-pill" data-pet-reaction>
+                🥺 布丁狗：「嗚嗚…點一下旁邊的愛心 ♡ 陪我玩嘛！」
+              </div>
+              <a
+                href="https://www.threads.net/intent/post?text=%F0%9F%8D%AE%20%E6%88%91%E5%9C%A8%E5%B8%83%E4%B8%81%E7%8B%97%E8%88%87%E9%A6%AC%E5%85%8B%E7%B6%B2%E7%AB%99%E6%8C%89%E4%BA%86%E6%84%9B%E5%BF%83%20%E2%99%A1%EF%BC%8C%E5%A7%94%E5%B1%88%E5%B8%83%E4%B8%81%E7%8B%97%E7%9E%AC%E9%96%93%E9%96%8B%E5%BF%83%E8%B5%B7%E9%A3%9B%E4%BA%86%F0%9F%92%9B%E2%9C%A8%20%401130marc%20https%3A%2F%2Fmarc60809-creator.github.io%2F"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="purin-share-mini"
+                id="btn-share-purin-heart"
+              >
+                分享到 Threads ↗
+              </a>
+            </div>
+            <span class="pet-local-note" title="此互動紀錄保存於您的裝置瀏覽器">
+              💡 本機互動紀錄 · 真實聊天歡迎到 <a href="https://www.threads.com/@1130marc" target="_blank" rel="noopener noreferrer">Threads @1130marc ↗</a>
+            </span>
           </div>
-          <span class="pet-local-note" title="此互動紀錄保存於您的裝置瀏覽器">
-            💡 本機互動紀錄 · 真實聊天歡迎到 <a href="https://www.threads.com/@1130marc" target="_blank" rel="noopener noreferrer">Threads @1130marc ↗</a>
-          </span>
         </div>
 
         <div class="theater-nav-pills">
@@ -293,12 +329,12 @@
             抽今日靈感籤 ✨
           </button>
           <a
-            href="https://myship.7-11.com.tw/general/detail/GM2612020565978"
+            href="https://myship.7-11.com.tw/general/detail/GM2612030625287"
             target="_blank"
             rel="noopener noreferrer"
             class="story-cta-pill"
           >
-            去布丁狗的藏寶櫃逛逛 ↗
+            🌈 冬季彩虹化妝包賣場 ↗
           </a>
         </div>
       </div>

@@ -4646,3 +4646,216 @@ body {
     padding: 16px;
   }
 }
+
+
+/* ==========================================================================
+   HEART-TO-HAPPY POMPOMPURIN INTERACTIVE EASTER EGG (按愛心 ♡ 秒變開心布丁狗!)
+   ========================================================================== */
+.purin-heart-stage {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex: 1 1 560px;
+}
+
+.purin-sticker-btn {
+  position: relative;
+  width: 84px;
+  height: 84px;
+  border-radius: 22px;
+  border: 2px solid rgba(170, 146, 73, 0.45);
+  background: radial-gradient(circle at 50% 42%, #FFFDF5 0%, #FAF0D7 100%);
+  padding: 5px;
+  cursor: pointer;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 24px rgba(170, 146, 73, 0.16);
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.25s ease;
+}
+
+.purin-sticker-btn:hover {
+  transform: scale(1.06) rotate(-2deg);
+  border-color: var(--gold);
+}
+
+.purin-sticker-btn.is-happy {
+  background: radial-gradient(circle at 50% 42%, #FFFCE8 0%, #FDE7A6 100%);
+  border-color: #E35D6A;
+  box-shadow: 0 12px 28px rgba(227, 93, 106, 0.24);
+}
+
+.purin-sticker-btn.is-pouty {
+  background: radial-gradient(circle at 50% 42%, #FFF7F5 0%, #F8DFD8 100%);
+  border-color: #D47A58;
+}
+
+.purin-mood-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 4px 8px rgba(94, 67, 44, 0.16));
+}
+
+.purin-sticker-btn.is-plead .purin-mood-img {
+  animation: purinPleadWobble 2.6s ease-in-out infinite;
+}
+
+.purin-sticker-btn.is-jumping .purin-mood-img {
+  animation: purinHappyJump 0.56s cubic-bezier(0.22, 1.4, 0.36, 1);
+}
+
+@keyframes purinPleadWobble {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-2px) rotate(-2.5deg); }
+}
+
+@keyframes purinHappyJump {
+  0% { transform: scale(0.76) translateY(8px) rotate(-8deg); }
+  45% { transform: scale(1.18) translateY(-10px) rotate(6deg); }
+  75% { transform: scale(0.96) translateY(2px) rotate(-3deg); }
+  100% { transform: scale(1) translateY(0) rotate(0deg); }
+}
+
+.purin-mood-badge {
+  position: absolute;
+  bottom: -9px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  background: var(--ink);
+  color: #FFFFFF;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  box-shadow: 0 4px 10px rgba(47, 42, 36, 0.2);
+}
+
+.purin-sticker-btn.is-happy .purin-mood-badge {
+  background: #E35D6A;
+}
+
+.purin-sticker-btn.is-pouty .purin-mood-badge {
+  background: #C76542;
+}
+
+.purin-heart-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+}
+
+.purin-heart-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+
+.heart-magic-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 1.8px solid #E35D6A;
+  background: #FFF6F7;
+  color: #B83342;
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(227, 93, 106, 0.14);
+  transition: transform 0.16s ease, background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.heart-magic-btn:hover {
+  transform: translateY(-1px);
+  background: #FFE7EA;
+  box-shadow: 0 10px 22px rgba(227, 93, 106, 0.24);
+}
+
+.heart-magic-btn:active {
+  transform: scale(0.94);
+}
+
+.heart-magic-btn .heart-svg-icon {
+  font-size: 17px;
+  line-height: 1;
+  color: #E35D6A;
+  transition: transform 0.2s ease;
+}
+
+.heart-magic-btn.is-liked {
+  background: #E35D6A;
+  color: #FFFFFF;
+}
+
+.heart-magic-btn.is-liked .heart-svg-icon {
+  color: #FFFFFF;
+  transform: scale(1.22);
+}
+
+.heart-magic-btn.is-liked .pet-btn-count {
+  background: rgba(255, 255, 255, 0.24);
+  color: #FFFFFF;
+}
+
+.pet-btn.is-tease {
+  background: #FFF8F4;
+  border-color: rgba(201, 114, 79, 0.45);
+  color: #9A4A2A;
+}
+
+.pet-btn.is-tease:hover {
+  background: #FCECE4;
+  border-color: #C9724F;
+}
+
+.purin-reaction-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.purin-share-mini {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--gold-dark);
+  background: #FFFFFF;
+  border: 1.2px solid rgba(170, 146, 73, 0.45);
+  border-radius: 999px;
+  padding: 4px 11px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: all 0.18s ease;
+}
+
+.purin-share-mini:hover {
+  background: var(--gold);
+  color: #FFFFFF;
+}
+
+@media (max-width: 600px) {
+  .purin-heart-stage {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .purin-heart-row,
+  .purin-reaction-row {
+    justify-content: center;
+  }
+
+  .purin-sticker-btn {
+    width: 78px;
+    height: 78px;
+  }
+}
